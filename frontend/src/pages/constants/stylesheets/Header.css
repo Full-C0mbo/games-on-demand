@@ -1,0 +1,17 @@
+.jersey-10-regular {
+  font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.header-container {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.header-container h1 {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 85px;
+}
