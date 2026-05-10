@@ -1,11 +1,9 @@
-import Header from './Header.jsx'
-import Footer from './Footer.jsx'
+import Router from './Router.jsx'
 
 function App(){
     return (
         <>
-            <Header/>
-            <Footer/>
+            <Router/>
         </>
     );
 }

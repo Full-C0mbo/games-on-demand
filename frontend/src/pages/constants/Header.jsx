@@ -4,7 +4,36 @@ function Header() {
     return(
         <header className='header-container'>
             <hr/>
-            <h1>Buy Games. Sell Games. Trade Games. Whenever. Wherever.</h1>
+            <nav className='nav-bar'>
+                <span>
+                    <a href='/'>Home</a>
+                </span>
+
+                |
+
+                <span>
+                    <a href='/'>About</a>
+                </span>
+
+                |
+            
+                <span>
+                    <a href='/'>Browse Catalog</a>
+                </span>
+
+                | 
+
+                <span>
+                    <a href='/'>Auctions</a>
+                </span>
+
+                |
+
+               <span>
+                    <a href='/'>Login</a>
+                </span>
+                
+            </nav>
             <hr/>
         </header>
     );

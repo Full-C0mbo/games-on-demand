@@ -5,13 +5,19 @@
 }
 
 .header-container {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 30px;
+
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: white;
+
+    background-color: white;
+    color: cornflowerblue;
 }
 
-.header-container h1 {
-    font-family: "Jersey 10", sans-serif;
-    font-size: 85px;
+.nav-bar span {
+    display: inline-block;
+    margin-right: 50px;
+    margin-left: 50px;
 }
