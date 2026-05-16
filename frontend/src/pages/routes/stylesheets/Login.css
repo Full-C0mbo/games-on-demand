@@ -1,0 +1,77 @@
+.login-container {
+    color: white;
+
+    width: 70vw;
+    height: 65vh;
+    display: block;
+    margin: 10vw auto auto auto;
+    font-family: "Jersey 10", sans-serif;
+    
+}
+
+.parent-container {
+    border: solid 3px;
+    background-color: cadetblue;
+}
+
+.username-container {
+    display: flex;
+    font-size: 55px;
+    margin: auto;
+    padding-bottom: 4%;
+    justify-content: center;
+    padding-top: 5%;
+}
+
+.password-container {
+    display: flex;
+    font-size: 55px;
+    margin: auto;
+    justify-content: center;
+}
+
+.username-input {
+    resize: none;
+    width: 25vw;
+    box-sizing: border-box;
+    display: block;
+    margin-left: 5vw;
+
+    font-size: 20px;
+}
+
+.password-input {
+    resize: none;
+    width: 25vw;
+    box-sizing: border-box;
+    display: block;
+    margin-left: 5vw;
+
+    font-size: 20px;
+}
+
+.errors {
+    display: block;
+    text-align: center;
+    color: red;
+    font-size: 25px;
+    padding: 20px 0;
+}
+
+.confirm-btn {
+    display: block;
+    width: 10vw;
+    height: 2vw;
+    margin: auto;
+
+    font-size: 30px;
+    font-family: "Jersey 10", sans-serif;
+}
+
+.forgot-password {
+    display: block;
+    text-align: center;
+    padding-top: 20px;
+    font-size: 22px;
+    padding-bottom: 2%;
+}

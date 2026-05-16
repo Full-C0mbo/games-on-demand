@@ -1,12 +1,6 @@
-.jersey-10-regular {
-  font-family: "Jersey 10", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
 .header-container {
     font-family: "Jersey 10", sans-serif;
-    font-size: 30px;
+    font-size: 40px;
 
     align-items: center;
     justify-content: center;
@@ -14,10 +8,61 @@
 
     background-color: white;
     color: cornflowerblue;
+
+    width: 100%;
+    position: sticky;
+    top: 0;
+    left: 0;
+
+    border-radius: 0 0 25% 25%;
+}
+
+.nav-bar {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 0;
+}
+
+.nav-bar a {
+    text-decoration: none;
 }
 
 .nav-bar span {
-    display: inline-block;
-    margin-right: 50px;
-    margin-left: 50px;
+    margin-right: 100px;
+    margin-left: 100px;
+}
+
+.pfp {
+    display: flex;
+    justify-content: flex-end;
+    flex: 1;
+}
+
+.pfp img {
+    width:70px;
+    border-radius: 50%;
+    height: 70px;
+}
+
+/* ------------------------------------------------ HANDLE THE DROPDOWN MENU'S STYLING HERE ------------------------------------------------ */
+
+.dd-menu {
+    display: none;
+    position: absolute;
+    background-color: #f1f1f1;
+    min-width: 150px;
+    z-index: 1;
+    font-size: 24px;
+}
+
+.dd-menu a {
+    display: block;
+    padding: 12px 16px;
+    text-decoration: none;
+}
+
+.dd-btn:hover .dd-menu {
+    display: flex;
 }

@@ -1,0 +1,49 @@
+.signup-container {
+    display: block;
+    width: auto;
+    height: auto;
+}
+
+.header {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 80px;
+    color: white;
+
+    text-align: center;
+}
+
+.main-fourm {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 20px;
+    color: white;
+    background-color: darkslategray;
+
+    width: 60vw;
+    display: block;
+    margin: auto;
+    padding-top: 5px;
+}
+
+.subheader {
+    font-size: 45px;
+    text-align: center;
+}
+
+.email-container-1, .user-container {
+    display: flex;
+    font-size: 35px;
+    padding-bottom:2%;
+    margin: 1% 0 1% 1%;
+}
+
+.email-input-1, .email-input-2, .user-input, .pass-input-1, .pass-input-2 {
+    font-size: 30px;
+    width: 400px;
+    margin-left: 25px;
+}
+
+.email-container-2, .pass-container-1, .pass-container-2 {
+    display: flex;
+    margin: 0% 0 2% 1%;
+    font-size: 35px;
+}
