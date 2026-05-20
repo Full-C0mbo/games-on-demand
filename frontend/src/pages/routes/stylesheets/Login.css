@@ -15,32 +15,18 @@
 }
 
 .username-container {
-    display: flex;
-    font-size: 55px;
-    margin: auto;
     padding-bottom: 4%;
-    justify-content: center;
     padding-top: 5%;
 }
 
-.password-container {
+.username-container, .password-container {
     display: flex;
     font-size: 55px;
     margin: auto;
     justify-content: center;
 }
 
-.username-input {
-    resize: none;
-    width: 25vw;
-    box-sizing: border-box;
-    display: block;
-    margin-left: 5vw;
-
-    font-size: 20px;
-}
-
-.password-input {
+.username-input, .password-input {
     resize: none;
     width: 25vw;
     box-sizing: border-box;

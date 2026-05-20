@@ -1,3 +1,4 @@
+/*----------------------------------------------------------------------- MAIN OVERALL PAGE STYLING -----------------------------------------------------------------------*/
 .signup-container {
     display: block;
     width: auto;
@@ -29,6 +30,20 @@
     text-align: center;
 }
 
+.submit-Btn {
+    display: flex;
+    justify-self: center;
+    justify-content: center;
+    align-items: center;
+    width: 250px;
+    height: 60px;
+
+    font-size: 50px;
+    font-family: "Jersey 10", sans-serif;
+}
+/*-------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+/*----------------------------------------------------------------------- EMAIL, USER, PWDS STYLING -----------------------------------------------------------------------*/
 .email-container-1, .user-container {
     display: flex;
     font-size: 35px;
@@ -47,3 +62,43 @@
     margin: 0% 0 2% 1%;
     font-size: 35px;
 }
+
+.pwd-criteria {
+    padding-left: 1%;
+}
+/*-------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+/*----------------------------------------------------------------------- SECURITY QUESTION STYLING -----------------------------------------------------------------------*/
+.sec-questions {
+    display: block;
+}
+
+.sec-label {
+    display: flex;
+    justify-content: center;
+    font-size: 45px;
+}
+
+.sec-instruct {
+    display: flex;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.list {
+    display: grid;
+    grid-template-columns: 22vw 34vw;
+    column-gap: 3vw;
+    margin: 2% 1%;
+    padding-bottom: 1%;
+}
+
+.q-field {
+    font-size: 16px;
+    text-align: center;
+}
+
+.a-field {
+    font-size: 20px;
+}
+/*-------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/

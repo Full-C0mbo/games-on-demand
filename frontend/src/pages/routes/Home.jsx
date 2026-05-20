@@ -4,7 +4,10 @@ import HomepageCard from '../../assets/components/HomepageCard.jsx';
 function Home () {
     return (
         <>
-            <div className='disclaimer'>DISCLAIMER: This is a practice website only. Under no circumstances should your personal information be provided.</div>
+        
+            <div className='disclaimer'> {/* Disclaimer to aid in the prevention of real information. */}
+                DISCLAIMER: This is a practice website only. Under no circumstances should your personal information be provided.
+                </div>
             <h1 className='opener'>Buy Games. Sell Games. Trade Games. Whenever. Wherever.</h1>
 
             <p>
@@ -13,6 +16,7 @@ function Home () {
                 as well!
             </p>
 
+            {/* Using the template from HomepageCard, create a 2x2 grid of 4 cards with basic introductions to features on the site. */}
             <div className='grid-container'>
                 <HomepageCard header='A Wide Variety of Games!'/>
                 <HomepageCard header='Track Your Personal Progress!'/>

@@ -7,6 +7,7 @@ import Register from '../routes/Register.jsx'
 
 function Router() {
 
+    // Defines the overall layout, regardless of what route is selected
     const PageLayout = () => {
         return (
             <>
@@ -17,13 +18,17 @@ function Router() {
         )
     }
 
+    // Use the BrowserRouter to sort through routes based on their paths. Return the route with the matching path.
     return (
         <BrowserRouter>
             <Routes>
-                <Route element={<PageLayout/>}>
+                <Route element={<PageLayout/>}> {/* Targets the const function PageLayout. */}
+
+                    {/* Paths that can be accessed from the landing page. */}
                     <Route path='/' element={<Home/>}/>
                     <Route path='/login' element={<Login/>}/>
                     <Route path='/register' element={<Register/>}/>
+                    
                 </Route>
             </Routes>
         </BrowserRouter>
