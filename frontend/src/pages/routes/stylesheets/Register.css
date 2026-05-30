@@ -51,7 +51,8 @@
     margin: 1% 0 1% 1%;
 }
 
-.email-input-1, .email-input-2, .user-input, .pass-input-1, .pass-input-2 {
+.email-input-1, .email-input-2, .user-input, .pass-input-1, .pass-input-2,
+.email-input-1-error, .email-input-2-error, .user-input-error, .pass-input-1-error, .pass-input-2-error {
     font-size: 30px;
     width: 400px;
     margin-left: 25px;
@@ -62,10 +63,23 @@
     margin: 0% 0 2% 1%;
     font-size: 35px;
 }
+/*-------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-.pwd-criteria {
-    padding-left: 1%;
+/*-------------------------------------------------------------------- EMAIL, USER, PWDS ERROR STYLING --------------------------------------------------------------------*/
+
+.email-input-1-error, .email-input-2-error, .user-input-error, .pass-input-1-error, .pass-input-2-error {
+    border-color: red;
+    outline: red;
 }
+
+.req-met {
+    color: green;
+}
+
+.req-not-met {
+    color: red;
+}
+
 /*-------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 /*----------------------------------------------------------------------- SECURITY QUESTION STYLING -----------------------------------------------------------------------*/

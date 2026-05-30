@@ -1,11 +1,9 @@
 package com.gamesondemand.endpoints;
 
-import java.sql.Array;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Base64;
 import java.util.Date;
 
 import javax.crypto.SecretKey;
@@ -18,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gamesondemand.database.DBConnection;
+import com.gamesondemand.security.PasswordConfig;
 
 import io.github.cdimascio.dotenv.Dotenv;
 
@@ -26,12 +25,12 @@ import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.io.Decoders;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
 public class Authentication {
 
     private Dotenv dotenv = Dotenv.load(); // Loads an instance of the Dotenv library to use with environmental variables offline
 
-    private static final String LOGIN_QUERY = "SELECT * FROM users WHERE username = ? AND password = ?";
+    private static final String LOGIN_QUERY = "SELECT * FROM users WHERE username = ?";
 
     // Object class used for returning the results of an authentication attempt.
     class AuthResult {
@@ -56,45 +55,39 @@ public class Authentication {
     }
 
     private AuthResult verifyLoginCredentials(Connection c, String user, String pwd) throws SQLException {
-
+        // Set up and execute the query
         PreparedStatement pstmt = c.prepareStatement(LOGIN_QUERY);
         pstmt.setString(1, user);
-        pstmt.setString(2, pwd);
         ResultSet rs = pstmt.executeQuery();
 
         if (!rs.next()){    // No query is returned, as the wrong information was provided
             return new AuthResult(HttpStatus.UNAUTHORIZED, "Invalid Credentials.");
         }
 
-        // In case the user was somehow able to access the actual query successfully, this double-checks the username and passwords match.
-        if (rs.getString("username") != user || rs.getString("password") != pwd) {
+        String foundUser = rs.getString("username");
+
+        // In case the user was somehow able to access the actual query successfully, this double-checks the username matches.
+        if (foundUser != user) {
             return new AuthResult(HttpStatus.UNAUTHORIZED, "Invalid Credentials");
+        } else {
+            // Check the user's entered password after confirming the username is correct
+            String foundPwd = rs.getString("password");
+
+            if (!(PasswordConfig.verify(pwd, foundPwd))) {
+                return new AuthResult(HttpStatus.UNAUTHORIZED, "Invalid Credentials");
+            }
         }
 
         // A query corresponding to the provided credentials was found, and will be handled below
         String userID = rs.getString("id"); // Get the matching user ID
         String userRole = rs.getString("role_type");
-        String userEmail = rs.getString("email");
-
-        // Convert the profile picture into a base64 string for JSON processing
-        byte[] uPfp = rs.getBytes("profile_avatar");
-        String userPfp = Base64.getEncoder().encodeToString(uPfp);
-
-        // Get the arrays for security questions and answers and convert them to proper formats
-        String[]userSecQuestions = (String[]) rs.getArray("security_questions").getArray();
-        String[]userSecAnswers = (String[]) rs.getArray("security_answers").getArray();
 
         // Create a string to represent the authentication token via JJWT
         final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(Decoders.BASE64.decode(dotenv.get("SEC_KEY")));
         String atkStr = Jwts.builder()
-                            .claim("userID", userID)
-                            .claim("userRole", userRole)
-                            .claim("userEmail", userEmail)
-                            .claim("userPfp", userPfp)
+                            .subject(userID)
                             .claim("username", user)
-                            .claim("userPwd", pwd)
-                            .claim("userSecQuestions", userSecQuestions)
-                            .claim("userSecAnswers", userSecAnswers)
+                            .claim("userRole", userRole)
                             .issuedAt(new Date())                                       // Sets issued date at the approximate time it is initialized
                             .expiration(new Date(System.currentTimeMillis() + 3600000)) // 3600000 millis = 3600 sec = 1 hr
                             .signWith(SECRET_KEY)

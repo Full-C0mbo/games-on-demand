@@ -8,9 +8,11 @@ function Login () {
     const [user, setUser] = useState('');
     const [pwd, setPwd] = useState('');
 
+    // TODO: Add code to display message on the webpage for errors.
     const grantUserAccess = () => {
 
         if (user.length === 0) { // The username field was left blank.
+            
             console.error("The username can't be blank!");
             return;
         }
@@ -28,7 +30,6 @@ function Login () {
         })
             .then(response => {
                 console.log("Status: " + response.status);
-                return response.text();
             })
             .then(data => {
                 console.log("Response Body: " + data);
