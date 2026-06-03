@@ -1,0 +1,34 @@
+import { createContext, useContext, useState, useEffect } from 'react';
+
+const ContextUser = createContext(null);
+
+export function ProvideUser({children}) {
+    const [userInfo, setUserInfo] = useState(null);
+    
+    useEffect(() => {
+        fetch(`/api/whoami`, { // Get the user's credentials if they are logged in
+            method: 'POST',
+            credentials: "include"
+        })
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                return response.text().then(
+                    text => {
+                        console.log(text);
+                        return null;
+                    });
+            }
+        })
+        .then(data => setUserInfo(data))
+        .catch(error => console.error(error));
+    }, [])
+
+    return (
+        <ContextUser.Provider value={userInfo}>
+            {children}
+        </ContextUser.Provider>
+    );
+}
+export function getUser() { return useContext(ContextUser); }

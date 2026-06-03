@@ -3,7 +3,6 @@ import './stylesheets/Login.css'
 
 function Login () {
 
-    const url = "localhost:8080";
 
     const [user, setUser] = useState('');
     const [pwd, setPwd] = useState('');
@@ -23,19 +22,20 @@ function Login () {
         }
 
         // Sends a request to authenticate the user based on the entered credentials after all above checks have passed
-        fetch(`http://${url}/getAccess`, {
+        fetch(`/api/getAccess`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({user, pwd})
         })
             .then(response => {
                 console.log("Status: " + response.status);
+                return response.text();
             })
             .then(data => {
                 console.log("Response Body: " + data);
+                // window.location.replace("/");
             })
             .catch(error => console.error(error));
-    
     }
 
     return (

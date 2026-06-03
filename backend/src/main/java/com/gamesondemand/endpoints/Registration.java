@@ -14,7 +14,6 @@ import javax.crypto.SecretKey;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,9 +25,10 @@ import io.github.cdimascio.dotenv.Dotenv;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
 public class Registration {
 
     private Connection c = null;
@@ -207,7 +207,7 @@ public class Registration {
      * @return Returns an HTML code in response to whether there was a success or not.
      */
     @PostMapping("/getRegistration")
-    private ResponseEntity<String> registerNewUser(@RequestBody UserRegisterRQ body) {
+    private ResponseEntity<String> registerNewUser(@RequestBody UserRegisterRQ body, HttpServletResponse res) {
         String userID = IDGeneration(); // Get an ID for the user        
 
         // If for some reason, the connection to the database is lost, reinitialize it here
@@ -279,8 +279,15 @@ public class Registration {
                             .expiration(new Date(System.currentTimeMillis() + 86400000L))       // Token expires after 24 hours
                             .signWith(key)
                             .compact(); 
+        
+        Cookie cookie = new Cookie("token", rtkStr);
+        cookie.setHttpOnly(true);
+        cookie.setPath("/");
+        cookie.setMaxAge(86400);
+        cookie.setSecure(true);
+        res.addCookie(cookie);
 
-        return ResponseEntity.status(HttpStatus.OK).body(rtkStr);
+        return ResponseEntity.status(HttpStatus.OK).body("Registration Complete.");
     }
     
 }

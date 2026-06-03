@@ -11,7 +11,7 @@ function Register () {
     useEffect(() =>  { // Used to run a specific function once the page has been rendered to the screen
         console.log("Page load successful.");
 
-        fetch(`http://${url}/regsConnInit`, { // Initialize the initial connection for the backend's database
+        fetch(`http://${url}/api/regsConnInit`, { // Initialize the initial connection for the backend's database
             method: 'POST'
         })
         .catch(error => console.error(error));
@@ -39,7 +39,6 @@ function Register () {
     const [pwdErr, setPwdErr] = useState(false);                // useState for determining if there is an error in the re-entering password field.
 
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;               // Used to test for valid emails
-    const url = "localhost:8080";                               // Used to represent the target url for offline usage
 
     {/* ------------------------------------------------------------------ USE EFFECTS SETUP ------------------------------------------------------------------ 
         
@@ -57,7 +56,7 @@ function Register () {
         } else if (!pattern.test(email[0])) {                   // The first email field does not match standard email formatting
             setEmailErr(old => [true, old[1]]);
         } else {                                                // No problems currently, allow a call to the database for the final check
-            fetch(`http://${url}/emailAvailability`, {
+            fetch(`/api/emailAvailability`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({email: email[0]})
@@ -101,7 +100,7 @@ function Register () {
         } else if (/\s/.test(user)) {
             setUserErr(true);
         } else {                                                // The user's username is within the scope, and the code will now check if it is taken or not
-            fetch(`http://${url}/usernameAvailability`, {
+            fetch(`/api/usernameAvailability`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({user: user})
@@ -195,8 +194,9 @@ function Register () {
 
         // If this function has not hit a return statement by now, all fields are correctly filled out and the program will compile the user's input
         // into a JSON Object to send to the backend to be added to the database
-        fetch(`http://${url}/getRegistration`, {
+        fetch(`/api/getRegistration`, {
             method: 'POST',
+            credentials: 'include',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({
                 email: email[0],

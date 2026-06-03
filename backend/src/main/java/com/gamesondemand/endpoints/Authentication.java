@@ -10,7 +10,6 @@ import javax.crypto.SecretKey;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,10 +21,11 @@ import io.github.cdimascio.dotenv.Dotenv;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import io.jsonwebtoken.io.Decoders;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
 public class Authentication {
 
     private Dotenv dotenv = Dotenv.load(); // Loads an instance of the Dotenv library to use with environmental variables offline
@@ -61,20 +61,20 @@ public class Authentication {
         ResultSet rs = pstmt.executeQuery();
 
         if (!rs.next()){    // No query is returned, as the wrong information was provided
-            return new AuthResult(HttpStatus.UNAUTHORIZED, "Invalid Credentials.");
+            return new AuthResult(HttpStatus.UNAUTHORIZED, "No User Found.");
         }
 
         String foundUser = rs.getString("username");
 
         // In case the user was somehow able to access the actual query successfully, this double-checks the username matches.
-        if (foundUser != user) {
-            return new AuthResult(HttpStatus.UNAUTHORIZED, "Invalid Credentials");
+        if (!(user.equals(foundUser))) {
+            return new AuthResult(HttpStatus.UNAUTHORIZED, "Invalid Username");
         } else {
             // Check the user's entered password after confirming the username is correct
             String foundPwd = rs.getString("password");
 
             if (!(PasswordConfig.verify(pwd, foundPwd))) {
-                return new AuthResult(HttpStatus.UNAUTHORIZED, "Invalid Credentials");
+                return new AuthResult(HttpStatus.UNAUTHORIZED, "Invalid Password");
             }
         }
 
@@ -88,8 +88,8 @@ public class Authentication {
                             .subject(userID)
                             .claim("username", user)
                             .claim("userRole", userRole)
-                            .issuedAt(new Date())                                       // Sets issued date at the approximate time it is initialized
-                            .expiration(new Date(System.currentTimeMillis() + 3600000)) // 3600000 millis = 3600 sec = 1 hr
+                            .issuedAt(new Date())                                           // Sets issued date at the approximate time it is initialized
+                            .expiration(new Date(System.currentTimeMillis() + 86400000L))   // 86400000 millis = 86400 secs = 24 hrs
                             .signWith(SECRET_KEY)
                             .compact();
 
@@ -101,26 +101,15 @@ public class Authentication {
     }
 
     @PostMapping("/getAccess")
-    private ResponseEntity<String> userLoginAuthenticate(@RequestBody UserLoginRQ body) {
-        Connection c = null;
+    private ResponseEntity<String> userLoginAuthenticate(@RequestBody UserLoginRQ body, HttpServletResponse res) {
         AuthResult verification = null;
 
-        try {
-            c = DBConnection.getConnection(dotenv.get("DB_HOST"), dotenv.get("DB_PORT"), 
-            dotenv.get("DB_NAME"), dotenv.get("DB_USER"), dotenv.get("DB_PWRD"));
+        try (Connection c = DBConnection.getConnection(dotenv.get("DB_HOST"), dotenv.get("DB_PORT"), 
+            dotenv.get("DB_NAME"), dotenv.get("DB_USER"), dotenv.get("DB_PWRD"))) {
 
             verification = verifyLoginCredentials(c, body.user, body.pwd);
         } catch (SQLException e) {
             e.printStackTrace();
-        } finally {                                                     // Since this connection won't be needed anymore, we will close the database connection here
-            try {
-                if (c != null) {
-                    c.close();
-                    System.out.println("Closing Connection...");
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
         }
 
         if (verification.authStatus == HttpStatus.UNAUTHORIZED){        // 401. Inform the user if they entered the wrong credentials
@@ -130,8 +119,15 @@ public class Authentication {
         if (verification.authStatus == null) {                          // 500. An error occurred that prevented verification from ever being assigned any value
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Server Error");
         }
+
+        Cookie cookie = new Cookie("token", verification.responseMsg);
+        cookie.setHttpOnly(true);
+        cookie.setPath("/");
+        cookie.setMaxAge(86400);
+        cookie.setSecure(true);
+        res.addCookie(cookie);
         
-        return ResponseEntity.status(HttpStatus.CREATED).body(verification.responseMsg); // 201. All clear. Send a valid token
+        return ResponseEntity.status(HttpStatus.CREATED).body("Login Successful. Preparing to redirect..."); // 201. All clear. Send a valid token
 
     }
 
