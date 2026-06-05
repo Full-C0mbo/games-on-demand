@@ -34,35 +34,47 @@
     margin-left: 100px;
 }
 
-.pfp {
+/* ------------------------------------------------ HANDLE THE DROPDOWN MENU'S STYLING HERE ------------------------------------------------ */
+
+/* Settings for the dropdown div object */
+.dd {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
     flex: 1;
+    width: 70px;
 }
 
-.pfp img {
+/* Turn the actual button for the dropdown menu transparent */
+.dd button {
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: white;
+}
+
+/* The dropdown button is represented by an image. Controll the image's size and radius here */
+.dd img {
     width:70px;
     border-radius: 50%;
     height: 70px;
 }
 
-/* ------------------------------------------------ HANDLE THE DROPDOWN MENU'S STYLING HERE ------------------------------------------------ */
-
-.dd-menu {
+.dd-items {
     display: none;
     position: absolute;
     background-color: #f1f1f1;
     min-width: 150px;
     z-index: 1;
     font-size: 24px;
+    margin-top: 80px;
 }
 
-.dd-menu a {
+.dd-items a {
     display: block;
     padding: 12px 16px;
     text-decoration: none;
 }
 
-.dd-btn:hover .dd-menu {
-    display: flex;
+.dd:hover .dd-items {
+    display: block;
 }

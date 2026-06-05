@@ -18,15 +18,45 @@ function Header() {
                     <span> <a href='/'>View Auctions</a> </span>
                     |
                     <span> <a href='/'>Help</a> </span>  
+                    
+                    <div className='dd'>
+                        <button class dd-btn>
+                            <img src={placeholderAvatar}/>
+                        </button>
+                        <div className='dd-items'>
+                            { userInfo ?
+                                <>
+                                    <a href='/'>Profile</a>
+                                    <a href='/'>Your Games</a>
+                                    <a href='/'>Friends</a>
+                                    <a href='/'>Logout</a>
+                                </>
+                            :
+                                <>
+                                    <a href='/login'>Login</a>
+                                    <a href='/register'>Signup</a>
+                                </>
+                            }
+                        </div>
+                    </div>
 
+                    {
+                        /*
                     <div className='dd-btn'>
+                        { userInfo ?
+                            <a href='/'>True</a>
+                        :
+                            <a href='/'>False</a>
+                        }
                         <span className='pfp'> <img src={placeholderAvatar}/> </span>
                         <div className='dd-menu'>
                             <a href='/login'>Login</a>
                             <a href='/register'>Signup</a>
                         </div>
-                    </div>                  
-                    
+                        
+                    </div> 
+                    */                 
+                    }
                 </div>
             </header>
 

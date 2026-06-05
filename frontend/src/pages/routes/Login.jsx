@@ -33,7 +33,7 @@ function Login () {
             })
             .then(data => {
                 console.log("Response Body: " + data);
-                // window.location.replace("/");
+                window.location.replace("/");
             })
             .catch(error => console.error(error));
     }
