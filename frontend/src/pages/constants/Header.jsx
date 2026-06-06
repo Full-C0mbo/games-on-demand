@@ -1,9 +1,11 @@
 import './stylesheets/Header.css'
 import placeholderAvatar from '../../assets/images/avatar_placeholder.png'
 import { getUser } from '../../assets/components/UserConfig';
+import { Link, useParams } from 'react-router-dom';
 
 function Header() {
     const userInfo = getUser();
+    const {username} = useParams();
     
     return(
         // Contains the navigation bar that is displayed at the top of every page. The nav bar contains links back to the homepage, the catalog, auctions, and the
@@ -20,16 +22,17 @@ function Header() {
                     <span> <a href='/'>Help</a> </span>  
                     
                     <div className='dd'>
-                        <button class dd-btn>
+                        <button className='dd-btn'>
                             <img src={placeholderAvatar}/>
                         </button>
                         <div className='dd-items'>
                             { userInfo ?
                                 <>
-                                    <a href='/'>Profile</a>
+                                    <Link to={`/profile/${userInfo.username}`}>Profile</Link>
                                     <a href='/'>Your Games</a>
                                     <a href='/'>Friends</a>
-                                    <a href='/'>Logout</a>
+                                    <a href='/'>Settings</a>
+                                    <a href='/logout'>Logout</a>
                                 </>
                             :
                                 <>
@@ -39,24 +42,6 @@ function Header() {
                             }
                         </div>
                     </div>
-
-                    {
-                        /*
-                    <div className='dd-btn'>
-                        { userInfo ?
-                            <a href='/'>True</a>
-                        :
-                            <a href='/'>False</a>
-                        }
-                        <span className='pfp'> <img src={placeholderAvatar}/> </span>
-                        <div className='dd-menu'>
-                            <a href='/login'>Login</a>
-                            <a href='/register'>Signup</a>
-                        </div>
-                        
-                    </div> 
-                    */                 
-                    }
                 </div>
             </header>
 

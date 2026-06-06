@@ -11,7 +11,7 @@ function Register () {
     useEffect(() =>  { // Used to run a specific function once the page has been rendered to the screen
         console.log("Page load successful.");
 
-        fetch(`http://${url}/api/regsConnInit`, { // Initialize the initial connection for the backend's database
+        fetch(`/api/regsConnInit`, { // Initialize the initial connection for the backend's database
             method: 'POST'
         })
         .catch(error => console.error(error));

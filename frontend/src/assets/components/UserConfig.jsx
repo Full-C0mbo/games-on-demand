@@ -3,7 +3,7 @@ import { createContext, useContext, useState, useEffect } from 'react';
 const ContextUser = createContext(null);
 
 export function ProvideUser({children}) {
-    const [userInfo, setUserInfo] = useState(null);
+    const [userInfo, setUserInfo] = useState(undefined);
     
     useEffect(() => {
         fetch(`/api/whoami`, { // Get the user's credentials if they are logged in
@@ -21,7 +21,7 @@ export function ProvideUser({children}) {
                     });
             }
         })
-        .then(data => setUserInfo(data))
+        .then(data => setUserInfo(data ?? false))
         .catch(error => console.error(error));
     }, [])
 

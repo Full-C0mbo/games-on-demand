@@ -17,6 +17,7 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
 public class UserManager {
@@ -67,6 +68,18 @@ public class UserManager {
         user.put("role", claims.get("userRole", String.class));
 
         return ResponseEntity.status(HttpStatus.OK).body(user);
+    }
+
+    @PostMapping("/logout")
+    private ResponseEntity<?> userLogout(HttpServletResponse res) {
+        Cookie cookie = new Cookie("token", "");
+        cookie.setHttpOnly(true);
+        cookie.setSecure(true);
+        cookie.setPath("/");
+        cookie.setMaxAge(0);
+        res.addCookie(cookie);
+
+        return ResponseEntity.status(HttpStatus.OK).body("Logged out.");
     }
     
 }

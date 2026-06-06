@@ -1,11 +1,33 @@
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
-import { BrowserRouter, Routes, Route, Outlet} from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Outlet, Navigate} from 'react-router-dom'
 import Home from '../routes/Home.jsx'
 import Login from '../routes/Login.jsx'
 import Register from '../routes/Register.jsx'
+import Profile from '../routes/user_info/Profile.jsx'
+import { getUser } from '../../assets/components/UserConfig.jsx'
 
-function Router() {
+function ProfileRedirect() { // Settings for if the user attempts to reach their profile via /profile and not /profile/{username}
+    const userInfo = getUser();
+    document.title = `Profile`;
+
+    if (userInfo === undefined) { return (<div>Loading...</div>); } // Page is loading
+    if (userInfo === false) { window.location.replace("/login"); } // User isn't logged in
+    return <Navigate to={`/profile/:${userInfo.username}`}/>; // Navigate to the user's profile using the appropriate path
+}
+
+function NavLogout() { // Handles calling the api for logging the user out
+    fetch('/api/logout', {
+        method: 'POST'
+    })
+    .then(response => response.json())
+    .then(window.location.replace("/"))
+    .catch(error => console.log(error));
+
+    return null; // The page isn't meant to display anything. Just a temporary place while the user is logged out
+}
+
+function Router() { 
 
     // Defines the overall layout, regardless of what route is selected
     const PageLayout = () => {
@@ -27,8 +49,10 @@ function Router() {
                     {/* Paths that can be accessed from the landing page. */}
                     <Route path='/' element={<Home/>}/>
                     <Route path='/login' element={<Login/>}/>
+                    <Route path='/logout' element={<NavLogout/>}/>
                     <Route path='/register' element={<Register/>}/>
-                    
+                    <Route path='/profile' element={<ProfileRedirect/>}/>
+                    <Route path='/profile/:username' element={<Profile/>}/>
                 </Route>
             </Routes>
         </BrowserRouter>
