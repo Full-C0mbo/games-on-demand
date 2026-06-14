@@ -57,7 +57,7 @@ public class Authentication {
     private AuthResult verifyLoginCredentials(Connection c, String user, String pwd) throws SQLException {
         // Set up and execute the query
         PreparedStatement pstmt = c.prepareStatement(LOGIN_QUERY);
-        pstmt.setString(1, user);
+        pstmt.setString(1, user.toLowerCase());
         ResultSet rs = pstmt.executeQuery();
 
         if (!rs.next()){    // No query is returned, as the wrong information was provided
@@ -67,7 +67,7 @@ public class Authentication {
         String foundUser = rs.getString("username");
 
         // In case the user was somehow able to access the actual query successfully, this double-checks the username matches.
-        if (!(user.equals(foundUser))) {
+        if (!(user.toLowerCase().equals(foundUser))) {
             return new AuthResult(HttpStatus.UNAUTHORIZED, "Invalid Username");
         } else {
             // Check the user's entered password after confirming the username is correct
@@ -86,7 +86,7 @@ public class Authentication {
         final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(Decoders.BASE64.decode(dotenv.get("SEC_KEY")));
         String atkStr = Jwts.builder()
                             .subject(userID)
-                            .claim("username", user)
+                            .claim("username", user.toLowerCase())
                             .claim("userRole", userRole)
                             .issuedAt(new Date())                                           // Sets issued date at the approximate time it is initialized
                             .expiration(new Date(System.currentTimeMillis() + 86400000L))   // 86400000 millis = 86400 secs = 24 hrs

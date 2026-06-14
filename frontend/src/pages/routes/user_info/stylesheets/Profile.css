@@ -1,0 +1,22 @@
+.intro-card {
+    align-self: auto;
+    justify-items: center;
+    width: 30vw;
+    height: auto;
+
+    border-bottom: 3px solid white;
+
+    font-family: "Jersey 10", sans-serif;
+    font-size: 40px;
+
+    color: whitesmoke;
+    background-color: rgb(44, 53, 66);
+}
+
+.intro-card img {
+    width: 200px;
+    border-radius: 50%;
+    height: 200px;
+    display: block;
+    margin: auto;
+}

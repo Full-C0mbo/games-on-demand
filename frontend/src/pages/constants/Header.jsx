@@ -2,10 +2,17 @@ import './stylesheets/Header.css'
 import placeholderAvatar from '../../assets/images/avatar_placeholder.png'
 import { getUser } from '../../assets/components/UserConfig';
 import { Link, useParams } from 'react-router-dom';
+import { useEffect } from 'react';
 
 function Header() {
     const userInfo = getUser();
     const {username} = useParams();
+
+    useEffect(() => {
+        if (userInfo) {
+            console.log(userInfo.username);
+        }
+    }, [userInfo])
     
     return(
         // Contains the navigation bar that is displayed at the top of every page. The nav bar contains links back to the homepage, the catalog, auctions, and the
@@ -28,7 +35,7 @@ function Header() {
                         <div className='dd-items'>
                             { userInfo ?
                                 <>
-                                    <Link to={`/profile/${userInfo.username}`}>Profile</Link>
+                                    <Link to={`/profile/${userInfo.username.toLowerCase()}`}>Profile</Link>
                                     <a href='/'>Your Games</a>
                                     <a href='/'>Friends</a>
                                     <a href='/'>Settings</a>

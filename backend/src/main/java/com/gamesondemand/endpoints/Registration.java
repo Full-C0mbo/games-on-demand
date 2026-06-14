@@ -5,6 +5,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,9 +37,9 @@ public class Registration {
     private static final String EMAIL_QUERY = "SELECT * FROM users WHERE email = ?";
     private static final String USER_QUERY = "SELECT * FROM users WHERE username = ?";
     private static final String ID_QUERY = "SELECT * FROM users WHERE id = ?";
-    private static final String INSERTION_QUERY = "INSERT INTO users (id, username, password, profile_avatar, " 
-                                                + "role_type, security_questions, security_answers, email) "
-                                                + "VALUES (?, ?, ?, NULL, 'PLAYER', ?, ?, ?)";
+    private static final String INSERTION_QUERY = "INSERT INTO users (id, display_name, username, email, password, role_type, " 
+                                            + "profile_avatar, acc_standing, security_questions, security_answers, birth_date, signup_date) "
+                                            + "VALUES (?, ?, ?, ?, ?, 'PLAYER', NULL, 'GOOD', ?, ?, NULL, ?)";
     private static final int ID_LENGTH = 16;
     private static final String CHAR_POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
@@ -191,7 +192,7 @@ public class Registration {
         }
 
         try {
-            nameInUse = searchQuery(body.user, USER_QUERY); // Call the helper function to check the database
+            nameInUse = searchQuery(body.user.toLowerCase(), USER_QUERY); // Call the helper function to check the database
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -240,9 +241,9 @@ public class Registration {
             Array sQuestions = c.createArrayOf("VARCHAR", body.secQuestions);
 
             // Encode and encrypt each answer before creating the Array object
-            body.secAnswers[0] = PasswordConfig.store(body.secAnswers[0]);
-            body.secAnswers[1] = PasswordConfig.store(body.secAnswers[1]);
-            body.secAnswers[2] = PasswordConfig.store(body.secAnswers[2]);
+            for (int i = 0; i < body.secAnswers.length; i++) {
+                body.secAnswers[i] = PasswordConfig.store(body.secAnswers[i]);
+            }
             Array sAnswers = c.createArrayOf("VARCHAR", body.secAnswers);
 
             /* Here the values that are obtained from the user via the frontend will be set within the statement. 
@@ -252,11 +253,13 @@ public class Registration {
              *  - The array fields are broken down and sent in as a total of 6 separate strings.
             */
             pstmt.setString(1, userID);                                     // ID
-            pstmt.setString(2, body.user);                                  // Username
-            pstmt.setString(3, PasswordConfig.store(body.pwd));             // Password
-            pstmt.setArray(4, sQuestions);                                  // Security Questions
-            pstmt.setArray(5, sAnswers);                                    // Security Answers (w/ encryption)
-            pstmt.setString(6, body.email);                                 // Email
+            pstmt.setString(2, body.user);                                  // Displayed Username
+            pstmt.setString(3, body.user.toLowerCase());                    // Actual Username
+            pstmt.setString(4, body.email);                                 // Email
+            pstmt.setString(5, PasswordConfig.store(body.pwd));             // Password
+            pstmt.setArray(6, sQuestions);                                  // Security Questions
+            pstmt.setArray(7, sAnswers);                                    // Security Answers (w/ encryption)
+            pstmt.setObject(8, LocalDate.now());                            // User's signup date (sends in the current date)
 
             // Execute the insertion query and return the number of affected rows. If the affected rows are none, an error occurred in the insertion.
             int affected = pstmt.executeUpdate();
@@ -273,7 +276,7 @@ public class Registration {
         SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(dotenv.get("SEC_KEY")));  // Secret key encoding
         String rtkStr = Jwts.builder()
                             .subject(userID)                                                    // User's unique identifier
-                            .claim("username", body.user)
+                            .claim("username", body.user.toLowerCase())
                             .claim("role_type", "PLAYER")
                             .issuedAt(new Date())                                               // Sets issued date at the approximate time it is initialized
                             .expiration(new Date(System.currentTimeMillis() + 86400000L))       // Token expires after 24 hours

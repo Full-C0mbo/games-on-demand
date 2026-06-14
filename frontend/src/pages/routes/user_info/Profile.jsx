@@ -1,26 +1,62 @@
 import './stylesheets/Profile.css';
 import placeholderAvatar from '../../../assets/images/avatar_placeholder.png';
 import { getUser } from '../../../assets/components/UserConfig';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
 function Profile () {
     const userInfo = getUser();
     const {username} = useParams();
+    const [bio, setBio] = useState("");
+    const [displayName, setDisplayName] = useState("");
 
     useEffect(() => {
         if (userInfo === false) { // Redirect the user to the login page if they try to access this page while logged out
             window.location.replace("/login");
-        }
-    }, [userInfo]) // Tells the program to only run this once on change to userInfo
+        }   
+    }, [userInfo]) // Tells the program to only run this on change to userInfo
+
+    // Perform several database calls to get the necessary information for displaying the user's profile
+    useEffect(() => { // Gets information such as the user's bio
+        if (userInfo) {
+            console.log(`user: ${userInfo.username}`);
+
+            fetch(`/api/profileInfo`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({user: userInfo.username})
+            })
+            .then(response => response.json())
+            .then(data => {
+                setDisplayName(data.displayName);
+                setBio(data.bio);
+            })
+            .catch(error => console.error(error));
+        } 
+    }, [userInfo])
 
     useEffect(() => { // Controls the page title
-        if (userInfo && userInfo.username) {
+        if (displayName !== "") {
+            document.title = `Profile | ${displayName}`;
+        } else if (userInfo && userInfo.username) {
             document.title = `Profile | ${userInfo.username}`;
         } else {
             document.title = `Profile`;
         }
-    }, [userInfo])
+    }, [userInfo, displayName])
+
+    const IntroCard = () => {
+        return(
+            <>
+                <div className='intro-card'>
+                    <img src={placeholderAvatar}/>
+                    <h1>{displayName}</h1>
+                    <hr/>
+                    <p>{bio}</p>
+                </div>
+            </>
+        );
+    }
 
     // If the user's token is currently being loaded, display a simple loading message while waiting
     if (userInfo === undefined) {
@@ -40,7 +76,7 @@ function Profile () {
     // If all checks pass, render the normal content.
     return (
         <>
-            <title>Profile | {userInfo.username}</title>
+            <IntroCard/>
         </>
     );
 }
