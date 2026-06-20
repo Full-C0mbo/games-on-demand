@@ -22,9 +22,9 @@ function Header() {
                 <div className='nav-bar'>
                     <span> <a href='/'>Homepage</a> </span>
                     |
-                    <span> <a href='/'>Browse the Catalog</a> </span>
+                    <span> <a href='/catalog'>Browse the Catalog</a> </span>
                     |
-                    <span> <a href='/'>View Auctions</a> </span>
+                    <span> <a href='/auctions'>View Auctions</a> </span>
                     |
                     <span> <a href='/'>Help</a> </span>  
                     

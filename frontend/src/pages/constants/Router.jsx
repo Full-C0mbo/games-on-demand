@@ -6,6 +6,9 @@ import Login from '../routes/Login.jsx'
 import Register from '../routes/Register.jsx'
 import Profile from '../routes/user_info/Profile.jsx'
 import { getUser } from '../../assets/components/UserConfig.jsx'
+import Catalog from '../routes/catalog_info/Catalog.jsx'
+import NotFound from '../routes/NotFound.jsx'
+import Auctions from '../routes/catalog_info/Auctions.jsx'
 
 function ProfileRedirect() { // Settings for if the user attempts to reach their profile via /profile and not /profile/{username}
     const userInfo = getUser();
@@ -46,13 +49,17 @@ function Router() {
             <Routes>
                 <Route element={<PageLayout/>}> {/* Targets the const function PageLayout. */}
 
-                    {/* Paths that can be accessed from the landing page. */}
-                    <Route path='/' element={<Home/>}/>
+                    {/* Paths that can be accessed from the landing page. Placed in the Outlet portion of PageLayout and used when the corresponding path is accessed*/}
+                    <Route path='/' element={<Home/>}/> {/* Base webpage */}
                     <Route path='/login' element={<Login/>}/>
                     <Route path='/logout' element={<NavLogout/>}/>
                     <Route path='/register' element={<Register/>}/>
-                    <Route path='/profile' element={<ProfileRedirect/>}/>
                     <Route path='/profile/:username' element={<Profile/>}/>
+                    <Route path='/catalog' element={<Catalog/>}/>
+                    <Route path='/auctions' element={<Auctions/>}/>
+
+                    <Route path='/profile' element={<ProfileRedirect/>}/> {/* Catches the user typing just 'profile' and redirects them as necessary */}
+                    <Route path='*' element={<NotFound/>}/> {/* Catches all invalid paths */}
                 </Route>
             </Routes>
         </BrowserRouter>
