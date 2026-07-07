@@ -9,6 +9,7 @@ import { getUser } from '../../assets/components/UserConfig.jsx'
 import Catalog from '../routes/catalog_info/Catalog.jsx'
 import NotFound from '../routes/NotFound.jsx'
 import Auctions from '../routes/catalog_info/Auctions.jsx'
+import Help from '../routes/Help.jsx'
 
 function ProfileRedirect() { // Settings for if the user attempts to reach their profile via /profile and not /profile/{username}
     const userInfo = getUser();
@@ -57,6 +58,7 @@ function Router() {
                     <Route path='/profile/:username' element={<Profile/>}/>
                     <Route path='/catalog' element={<Catalog/>}/>
                     <Route path='/auctions' element={<Auctions/>}/>
+                    <Route path='/help' element={<Help/>}/>
 
                     <Route path='/profile' element={<ProfileRedirect/>}/> {/* Catches the user typing just 'profile' and redirects them as necessary */}
                     <Route path='*' element={<NotFound/>}/> {/* Catches all invalid paths */}

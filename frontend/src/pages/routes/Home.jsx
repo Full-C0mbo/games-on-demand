@@ -1,9 +1,12 @@
 import './stylesheets/Home.css'
 import HomepageCard from '../../assets/components/HomepageCard.jsx';
+import { useEffect, useState } from 'react';
 
 function Home () {
+
     return (
         <>
+            <title>Welcome! | Games on Demand</title>
         
             <div className='disclaimer'> {/* Disclaimer to aid in the prevention of real information. */}
                 DISCLAIMER: This is a practice website only. Under no circumstances should your personal information be provided.

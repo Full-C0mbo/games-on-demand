@@ -8,5 +8,7 @@ public record Game(
     String summary,
     @JsonProperty("first_release_date") long releaseDate,
     String url,
-    long cover
+    int category,
+    Cover cover,
+    @JsonProperty("game_type") GameType gameType
 ) {}

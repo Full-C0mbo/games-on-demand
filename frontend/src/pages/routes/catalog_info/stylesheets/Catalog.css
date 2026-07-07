@@ -1,0 +1,364 @@
+/* 
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ * ----------------------------------------------------------- SEARCH AND FILTER ROW OVERARCHING STYLING ----------------------------------------------------------
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ */
+
+.search-div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0px;
+
+    background-color: rgba(148, 97, 252, 0.2);
+}
+
+.search-row {
+    width: 100%;
+    display: flex;
+    margin: 10px 0px;
+    gap: 10px;
+    align-items: center;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 4px 4px 4px;
+    background-color: rgba(66, 42, 105, 0.411);
+}
+
+.filter-row-off {
+    display: none;
+}
+
+/* 
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ * ------------------------------------------------------------------- SEARCH ROW OPTIONS STYLING -----------------------------------------------------------------
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ */
+
+ /* ---------------------- TEXT FIELD ----------------------*/
+.search-txt {
+    width: auto;
+    height: 50px;
+    display: flex;
+    padding: 0 16px;
+    flex: 1;
+    justify-self: left;
+    margin-left: 1%;
+    border-radius: 25px;
+    font-size: 25px;
+    background-color: rgba(87, 53, 156, 0.2);
+    color: white;
+    outline: none;
+}
+
+ /* ---------------------- WRAPPERS FOR SORTING AND FILTER BUTTONS ----------------------*/
+.search-options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.sort-wrapper {
+    position: relative;
+}
+
+.sort-wrapper:hover .sort-dropdown {
+    display: grid;
+}
+
+ /* ---------------------- SEARCH BUTTON FOR SENDING QUERIES ----------------------*/
+.search-btn {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    justify-self: center;
+    border-color: transparent;
+    background-color: transparent;
+    border-radius: 25px;
+}
+
+.search-btn img {
+    width: 28px;
+    height: 28px;
+    align-self: center;
+    justify-self: center;
+}
+
+ /* ---------------------- SORTING & FILTER BUTTONS ----------------------*/
+.sort-btn, .filter-btn, .filter-btn-open {
+    width: 120px;
+    height: 55px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+
+    font-size: 30px;
+    font-family: "Jersey 10", sans-serif;
+    color: white;
+    background-color: transparent;
+    border: none;
+}
+
+.filter-btn .material-symbols-outlined {
+    font-size: 26px;
+    transition: transform 0.2s ease;
+}
+
+.filter-btn-open .material-symbols-outlined {
+    font-size: 26px;
+    transition: transform 0.2s ease;
+    transform: rotate(180deg);
+}
+
+.search-btn:hover, .filter-btn:hover, .sort-btn:hover, .filter-btn-open:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+}
+
+
+ /* 
+ ------------------------------------------------------------------- 
+ ---------------------- DROPDOWN SORTING MENU ----------------------
+ -------------------------------------------------------------------
+ */
+.sort-dropdown {
+    width: 100px;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    background-color: #1e1a3a;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px;
+    white-space: nowrap;
+    grid-template-columns: auto;
+    align-items: center;
+    gap: 6px 8px;
+
+    font-family: "Jersey 10", sans-serif;
+    color: white;
+    font-size: 20px;
+}
+
+ /* ---------------------- DROPDOWN SORTING MENU BUTTONS ----------------------*/
+.asc-btn, .desc-btn, .no-sort-btn {
+    width: 100px;
+    height: 30px;
+    align-content: center;
+
+    font-family: "Jersey 10", sans-serif;
+    color: white;
+    font-size: 21px;
+    background-color: rgba(148, 87, 163, 0.5);
+    transition: background-color 0.2s ease;
+}
+
+.asc-btn-y, .desc-btn-y {
+    width: 100px;
+    height: 30px;
+    align-content: center;
+
+    font-family: "Jersey 10", sans-serif;
+    color: white;
+    font-size: 21px;
+    background-color: rgba(48, 173, 65, 0.5);
+    transition: background-color 0.2s ease;
+}
+
+.asc-btn:hover, .desc-btn:hover, .no-sort-btn:hover {
+    transition: background-color 0.2s ease;
+    background-color: rgba(204, 0, 255, 0.329);
+}
+
+.asc-btn-y:hover, .desc-btn-y:hover {
+    transition: background-color 0.2s ease;
+    background-color: rgba(143, 255, 158, 0.329);
+}
+
+/* 
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ * ------------------------------------------------------------------- FILTER ROW OPTIONS STYLING -----------------------------------------------------------------
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ */
+
+.limit-sect, .platform-sect {
+    display: flex;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 32px;
+    color: white;
+    align-items: center;
+    margin: 0 1px;
+    padding: 0 12px;
+}
+
+.limit-sect {
+    border-right: solid 3px white;
+}
+
+/* ------------- STYLING FOR LIMIT SECTION -------------*/
+
+.lim-10, .lim-25, .lim-50 {
+    width: 40px;
+    font-family: "Jersey 10", sans-serif;
+    color: white;
+    font-size: 26px;
+    background-color: rgba(148, 87, 163, 0.5);
+    margin: 0 3px;
+    transition: background-color 0.2s ease;
+}
+
+.lim-10-y, .lim-25-y, .lim-50-y {
+    width: 40px;
+    font-family: "Jersey 10", sans-serif;
+    color: white;
+    font-size: 26px;
+    background-color: rgba(48, 173, 65, 0.5);
+    margin: 0 3px;
+    transition: background-color 0.2s ease;
+}
+
+.lim-10:hover, .lim-25:hover, .lim-50:hover, .lim-10-y:hover, .lim-25-y:hover, .lim-50-y:hover {
+    cursor: pointer;
+}
+
+/* ------------- STYLING FOR PLATFORM SECTION -------------*/
+
+.platform-options {
+    margin-left: 2%;
+    position: relative;
+    display: grid;
+    grid-template-columns: 150px 300px;
+    gap: 18px;
+    
+}
+
+.all-platforms {
+    font-size: 30px;
+    font-family: "Jersey 10", sans-serif;
+    color: white;
+    background-color: rgba(148, 87, 163, 0.5);
+    height: 40px;
+    align-self: center;
+}
+
+.choose-platforms {
+    display: grid;
+    grid-template-rows: 60px 60px;
+    grid-template-columns: 450px 750px;
+    gap: 8px 2px;
+}
+
+/* 
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ * ------------------------------------------------------------------- PLATFORM SPECIFIC STYLING ------------------------------------------------------------------
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ */
+
+/* ------------- STYLING FOR ALL PC RELATED BUTTIONS -------------*/
+
+.pc-platforms button {
+    background-color: rgba(148, 87, 163, 0.5);
+    color: white;
+    font-size: 24px;
+    font-family: "Jersey 10", sans-serif;
+    margin: 0 10px;
+    align-self: center;
+    transition: background-color 0.2s ease;
+}
+
+.pc-platforms .pc-win, .pc-platforms .pc-98 {
+    background-color: rgba(48, 173, 65, 0.5);
+    transition: background-color 0.2s ease;
+}
+
+/* ------------- STYLING FOR ALL PLAYSTATION RELATED BUTTIONS -------------*/
+
+.playstation-platforms {
+    display: grid;
+    grid-template-columns: 140px 100px;
+}
+
+.playstation-platforms button {
+    background-color: rgba(148, 87, 163, 0.5);
+    color: white;
+    font-size: 20px;
+    font-family: "Jersey 10", sans-serif;
+}
+
+.playstation-buttons {
+    display: grid;
+    grid-template-columns: 60px 60px 60px 60px;
+    gap: 7px;
+}
+
+.playstation-buttons .ps1, .playstation-buttons .ps2, .playstation-buttons .ps3, .playstation-buttons .ps4, .playstation-buttons .ps5
+, .playstation-buttons .psp, .playstation-buttons .psv{
+    background-color: rgba(48, 173, 65, 0.5);
+    transition: background-color 0.2s ease;
+}
+
+/* ------------- STYLING FOR ALL XBOX RELATED BUTTIONS -------------*/
+
+.xbox-platforms button {
+    background-color: rgba(148, 87, 163, 0.5);
+    color: white;
+    font-size: 24px;
+    font-family: "Jersey 10", sans-serif;
+    margin: 0 10px;
+    align-self: center;
+}
+
+.xbox-platforms .xOrigin, .xbox-platforms .x360, .xbox-platforms .xOne, .xbox-platforms .xSXS {
+    background-color: rgba(48, 173, 65, 0.5);
+    transition: background-color 0.2s ease;
+}
+
+/* ------------- STYLING FOR ALL XBOX RELATED BUTTIONS -------------*/
+
+.nintendo-platforms {
+    display: grid;
+    grid-template-columns: 140px auto;
+}
+
+.nintendo-platforms button {
+    background-color: rgba(148, 87, 163, 0.5);
+    color: white;
+    font-size: 20px;
+    font-family: "Jersey 10", sans-serif;
+}
+
+.nintendo-buttons {
+    display: grid;
+    grid-template-columns: 50px 50px 50px 90px 100px 80px;
+    gap: 7px;
+}
+
+.nintendo-buttons .n64, .nintendo-buttons .nes, .nintendo-buttons .snes, .nintendo-buttons .gcube, .nintendo-buttons .gboy, .nintendo-buttons .ds, 
+.nintendo-buttons .dsi, .nintendo-buttons .wii, .nintendo-buttons .wiiU, .nintendo-buttons .ds3, .nintendo-buttons .sw, .nintendo-buttons .sw2 {
+    background-color: rgba(48, 173, 65, 0.5);
+    transition: background-color 0.2s ease;
+}
+
+/* 
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ * ----------------------------------------------------------------- MISCELLANOUS STYLING OPTIONS -----------------------------------------------------------------
+ * ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ */
+
+ html, body {
+    overflow-x: clip;
+ }
+
+.note {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 16px;
+    word-wrap: normal;
+    position: relative;
+    letter-spacing: 3px;
+}

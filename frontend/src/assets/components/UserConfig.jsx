@@ -11,14 +11,14 @@ export function ProvideUser({children}) {
             credentials: "include"
         })
         .then(response => {
-            if (response.ok) {
-                return response.json();
-            } else {
+            if (response.status === 204) {
                 return response.text().then(
                     text => {
-                        console.log(text);
                         return null;
-                    });
+                    }
+                )
+            } else if (response.ok) {
+                return response.json();
             }
         })
         .then(data => setUserInfo(data ?? false))

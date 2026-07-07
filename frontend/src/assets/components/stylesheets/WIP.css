@@ -1,0 +1,25 @@
+html.overflowing, body.overflowing {
+    overflow-x: clip;
+    overflow-y: clip;
+}
+
+.wip {
+    width: 100vw;
+    height: 84.5vh;
+    justify-items: center;
+    align-content: center;
+
+    color: white;
+}
+
+.wip h1 {
+    font-size: 100px;
+    font-family: "Jersey 10", sans-serif;
+    letter-spacing: 6%;
+}
+
+.wip p {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 40px;
+    letter-spacing: 8%;
+}

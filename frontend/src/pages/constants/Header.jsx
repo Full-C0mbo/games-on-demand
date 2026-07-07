@@ -8,16 +8,33 @@ function Header() {
     const userInfo = getUser();
     const {username} = useParams();
 
+    const goToTopOfPage = () => {
+        document.body.scrollTop = 0; // Safari
+        document.documentElement.scrollTop = 0; // Chrome, Firefox, IE, Opera
+    }
+
     useEffect(() => {
-        if (userInfo) {
-            console.log(userInfo.username);
-        }
-    }, [userInfo])
+        const scrollController = () => {
+            const scrollBtn = document.getElementById('top-btn');
+            
+            if (scrollBtn) {
+                // document.body is for Safari browsers
+                // document.documentElement is for Chrome, Firefox, Internet Explorer, and Opera browsers
+                scrollBtn.style.display = (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) ? "block" : "none";
+            }
+        };
+
+        window.addEventListener('scroll', scrollController);
+        return () => window.removeEventListener('scroll', scrollController); // Remove event listener when component is removed from page
+    }, [])
     
     return(
         // Contains the navigation bar that is displayed at the top of every page. The nav bar contains links back to the homepage, the catalog, auctions, and the
         // help pages. From the avatar icon, the user can first login or signup. Afterwards, hovering over the icon displays links to their profiles, messages, etc.
         <>
+            <button className='page-top' id='top-btn' onClick={goToTopOfPage}>
+                <span className="material-symbols-outlined">arrow_circle_up</span>
+            </button>
             <header className='header-container'>
                 <div className='nav-bar'>
                     <span> <a href='/'>Homepage</a> </span>
@@ -26,7 +43,7 @@ function Header() {
                     |
                     <span> <a href='/auctions'>View Auctions</a> </span>
                     |
-                    <span> <a href='/'>Help</a> </span>  
+                    <span> <a href='/help'>Help</a> </span>  
                     
                     <div className='dd'>
                         <button className='dd-btn'>

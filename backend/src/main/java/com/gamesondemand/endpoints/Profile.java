@@ -30,7 +30,6 @@ public class Profile {
 
     @PostMapping("/profileInfo")
     private ResponseEntity<?> getProfileInformation (HttpServletRequest req, @RequestBody Info body) {
-        System.out.println("Received user: " + body.user);
         String id = "";
         HashMap<String, String> info = new HashMap<String, String>();
 

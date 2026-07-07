@@ -35,7 +35,7 @@ public class UserManager {
         String token = null;
 
         if (cookies == null) { // Exit if there are no cookies present whatsoever
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("No Cookies.");
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).body("No Cookies.");
         }
 
         for (Cookie c : cookies) { // Search through the list of cookies and attempt to find the specified user token
@@ -46,7 +46,7 @@ public class UserManager {
         }
 
         if (token == null) { // If no matching data was found and token is still null, send a response to signal the user needs to log in
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Currently logged out");
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Currently logged out");
         }
 
         // Everything below is run when a match cookie found, and the user's information will be decrypted
