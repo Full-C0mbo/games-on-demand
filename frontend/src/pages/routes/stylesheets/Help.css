@@ -1,0 +1,42 @@
+.q1, .q2, .q3 {
+    margin: 10px 0;
+    border: 4px solid white;
+    background-color: rgb(29, 56, 105);
+    padding-left: 3%;
+
+    font-family: "Jersey 10", sans-serif;
+    letter-spacing: 6%;
+    color: rgb(221, 221, 221);
+}
+
+.q1 h1, .q2 h1, .q3 h1 {
+    font-size: 50px;
+}
+
+.q1-off, .q2-off, .q3-off {
+    display: none;
+}
+
+.q1-on, .q2-on, .q3-on {
+    display: flex;
+    background-color: rgb(151, 207, 214);
+    padding-left: 2%;
+    color: black;
+}
+
+.q1-on p, .q2-on p, .q3-on p {
+    color: black;
+    font-family: "Jersey 10", sans-serif;
+    letter-spacing: 6%;
+}
+
+.q1-on h2, .q2-on h2, .q3-on h2 {
+    font-weight: bold;
+    font-size: 40px;
+    font-family: "Jersey 10", sans-serif;
+    letter-spacing: 10%;
+}
+
+.material-symbols-outlined {
+    font-size: 50px;
+}
