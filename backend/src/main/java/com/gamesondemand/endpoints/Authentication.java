@@ -16,8 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gamesondemand.database.DBConnection;
 import com.gamesondemand.security.PasswordConfig;
-
-import io.github.cdimascio.dotenv.Dotenv;
+import com.gamesondemand.security.Properties;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -28,9 +27,12 @@ import io.jsonwebtoken.io.Decoders;
 @RestController
 public class Authentication {
 
-    private Dotenv dotenv = Dotenv.load(); // Loads an instance of the Dotenv library to use with environmental variables offline
-
+    private final Properties props;
     private static final String LOGIN_QUERY = "SELECT * FROM users WHERE username = ?";
+
+    public Authentication(Properties props) {
+        this.props = props;
+    }
 
     // Object class used for returning the results of an authentication attempt.
     class AuthResult {
@@ -83,7 +85,7 @@ public class Authentication {
         String userRole = rs.getString("role_type");
 
         // Create a string to represent the authentication token via JJWT
-        final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(Decoders.BASE64.decode(dotenv.get("SEC_KEY")));
+        final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(Decoders.BASE64.decode(props.getKey()));
         String atkStr = Jwts.builder()
                             .subject(userID)
                             .claim("username", user.toLowerCase())
@@ -104,9 +106,7 @@ public class Authentication {
     private ResponseEntity<String> userLoginAuthenticate(@RequestBody UserLoginRQ body, HttpServletResponse res) {
         AuthResult verification = null;
 
-        try (Connection c = DBConnection.getConnection(dotenv.get("DB_HOST"), dotenv.get("DB_PORT"), 
-            dotenv.get("DB_NAME"), dotenv.get("DB_USER"), dotenv.get("DB_PWRD"))) {
-
+        try (Connection c = DBConnection.getConnection(props.getHost(), props.getPort(), props.getName(), props.getUsername(), props.getPassword())) {
             verification = verifyLoginCredentials(c, body.user, body.pwd);
         } catch (SQLException e) {
             e.printStackTrace();

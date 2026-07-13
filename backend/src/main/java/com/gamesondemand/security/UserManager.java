@@ -10,7 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.github.cdimascio.dotenv.Dotenv;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -22,7 +21,11 @@ import jakarta.servlet.http.HttpServletResponse;
 @RestController
 public class UserManager {
 
-    private static Dotenv dotenv = Dotenv.load(); // Allows the use of environment variables
+    private static Properties props; // Allows the use of environment variables
+
+    public UserManager(Properties props) {
+        UserManager.props = props;
+    }
 
     /**
      * Handles passing information to the frontend, the information being passed depends on whether or not the user is currently logged into the website.
@@ -50,7 +53,7 @@ public class UserManager {
         }
 
         // Everything below is run when a match cookie found, and the user's information will be decrypted
-        SecretKey sKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(dotenv.get("SEC_KEY"))); // Retrieve the secret key for decryption
+        SecretKey sKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(props.getKey())); // Retrieve the secret key for decryption
         Claims claims;
         try {
             claims = Jwts.parser()

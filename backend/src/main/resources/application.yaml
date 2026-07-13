@@ -1,5 +1,9 @@
 spring:
   application:
     name: games-on-demand
+  profiles:
+    active: dev
 server:
   port: 8080
+  servlet: 
+    context-path: /api

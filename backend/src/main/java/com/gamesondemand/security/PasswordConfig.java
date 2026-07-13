@@ -7,12 +7,15 @@ import java.util.Base64;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-import io.github.cdimascio.dotenv.Dotenv;
 
 public class PasswordConfig {
 
     private static final BCryptPasswordEncoder bcEndcoder = new BCryptPasswordEncoder();
-    private static Dotenv dotenv = Dotenv.load();
+    private static Properties props;
+
+    public static void init(Properties p) {
+        props = p;
+    }
 
     /**
      * Handles the encoding process of the user's entered password. Meant to be a helper function for the public functions below.
@@ -21,7 +24,7 @@ public class PasswordConfig {
      */
     private static String encodePwd(String rawPwd) {
         try {
-            String pepper = dotenv.get("PEP_KEY"); // Loads the pepper key, which is used to add an extra layer of security to the password
+            String pepper = props.getPep(); // Loads the pepper key, which is used to add an extra layer of security to the password
             MessageDigest mDigest = MessageDigest.getInstance("SHA-256"); // Ensures that the password's byte length is constant for encoding
 
             // Hashes the password with the added characters to a byte array

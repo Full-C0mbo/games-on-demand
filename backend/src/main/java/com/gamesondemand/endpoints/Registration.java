@@ -21,8 +21,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gamesondemand.database.DBConnection;
 import com.gamesondemand.security.PasswordConfig;
+import com.gamesondemand.security.Properties;
 
-import io.github.cdimascio.dotenv.Dotenv;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -33,7 +33,7 @@ import jakarta.servlet.http.HttpServletResponse;
 public class Registration {
 
     private Connection c = null;
-    private Dotenv dotenv = Dotenv.load(); // Loads an instance of the Dotenv library to use with environmental variables offline
+    private final Properties props; // Loads a custom class to use environmental variables
     private static final String EMAIL_QUERY = "SELECT * FROM users WHERE email = ?";
     private static final String USER_QUERY = "SELECT * FROM users WHERE username = ?";
     private static final String ID_QUERY = "SELECT * FROM users WHERE id = ?";
@@ -42,6 +42,10 @@ public class Registration {
                                             + "VALUES (?, ?, ?, ?, ?, 'PLAYER', NULL, 'GOOD', ?, ?, NULL, ?)";
     private static final int ID_LENGTH = 16;
     private static final String CHAR_POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+    public Registration(Properties props) {
+        this.props = props;
+    }
 
     static class UserRegisterRQ {
         public String email;
@@ -116,8 +120,7 @@ public class Registration {
     private void initDatabaseConnection() {
         try{
             if (c == null){
-                c = DBConnection.getConnection(dotenv.get("DB_HOST"), dotenv.get("DB_PORT"), 
-                dotenv.get("DB_NAME"), dotenv.get("DB_USER"), dotenv.get("DB_PWRD"));
+                c = DBConnection.getConnection(props.getHost(), props.getPort(), props.getName(), props.getUsername(), props.getPassword());
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -273,7 +276,7 @@ public class Registration {
         }
 
         // Build the response to send back to the user on the frontend
-        SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(dotenv.get("SEC_KEY")));  // Secret key encoding
+        SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(props.getSecret()));  // Secret key encoding
         String rtkStr = Jwts.builder()
                             .subject(userID)                                                    // User's unique identifier
                             .claim("username", body.user.toLowerCase())

@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClient;
 
-import com.gamesondemand.service.Properties;
+import com.gamesondemand.security.Properties;
 import com.gamesondemand.service.TwitchAuth;
 import com.gamesondemand.service.IGDB.Game;
 

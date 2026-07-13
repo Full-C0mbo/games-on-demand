@@ -13,16 +13,20 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gamesondemand.database.DBConnection;
+import com.gamesondemand.security.Properties;
 
-import io.github.cdimascio.dotenv.Dotenv;
 import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
 public class Profile {
 
-    private Dotenv dotenv = Dotenv.load();
+    private Properties props;
     private static final String STATEMENT_A = "SELECT * FROM users WHERE username = ?";
     private static final String STATEMENT_B = "SELECT * FROM profiles WHERE id = ?";
+
+    public Profile(Properties props) {
+        this.props = props;
+    }
 
     static class Info {
         public String user;
@@ -33,33 +37,31 @@ public class Profile {
         String id = "";
         HashMap<String, String> info = new HashMap<String, String>();
 
-        try (Connection c = DBConnection.getConnection(dotenv.get("DB_HOST"), dotenv.get("DB_PORT"), 
-            dotenv.get("DB_NAME"), dotenv.get("DB_USER"), dotenv.get("DB_PWRD"))) {
+        try (Connection c = DBConnection.getConnection(props.getHost(), props.getPort(), props.getName(), props.getUsername(), props.getPassword())) {
+            try (PreparedStatement p = c.prepareStatement(STATEMENT_A)) {
+                p.setString(1, body.user.toLowerCase());
 
-                try (PreparedStatement p = c.prepareStatement(STATEMENT_A)) {
-                    p.setString(1, body.user.toLowerCase());
-
-                    try (ResultSet r = p.executeQuery()) {
-                        if (!r.next()) {
-                            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No uer found.");
-                        } else {
-                            id = r.getString("id");
-                            info.put("displayName", r.getString("display_name"));
-                        }
+                try (ResultSet r = p.executeQuery()) {
+                    if (!r.next()) {
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No uer found.");
+                    } else {
+                        id = r.getString("id");
+                        info.put("displayName", r.getString("display_name"));
                     }
                 }
+            }
 
-                try (PreparedStatement p = c.prepareStatement(STATEMENT_B)) {
-                    p.setString(1, id);
+            try (PreparedStatement p = c.prepareStatement(STATEMENT_B)) {
+                p.setString(1, id);
 
-                    try (ResultSet r = p.executeQuery()) {
-                        if (!r.next()) {
-                            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
-                        } else {
-                            info.put("bio", (r.getString("bio")) == null ? "No bio available!" : r.getString("bio"));
-                        }
+                try (ResultSet r = p.executeQuery()) {
+                    if (!r.next()) {
+                        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+                    } else {
+                        info.put("bio", (r.getString("bio")) == null ? "No bio available!" : r.getString("bio"));
                     }
                 }
+            }
         } catch (SQLException e) {
             e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
