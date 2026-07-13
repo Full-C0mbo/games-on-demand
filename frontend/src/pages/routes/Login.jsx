@@ -1,5 +1,6 @@
 import { use, useState } from 'react';
-import './stylesheets/Login.css'
+import './stylesheets/Login.css';
+import { StatusCodes } from 'http-status-codes';
 
 function Login () {
 
@@ -7,17 +8,22 @@ function Login () {
     const [user, setUser] = useState('');
     const [pwd, setPwd] = useState('');
 
+    const [invalid, setInvalid] = useState(false);
+    const [invalidTxt, setInvalidTxt] = useState("Invalid Username or Password!"); // The text in the useState changes depending on what flagged the input as "invalid"
+
     // TODO: Add code to display message on the webpage for errors.
     const grantUserAccess = () => {
 
         if (user.length === 0) { // The username field was left blank.
             
-            console.error("The username can't be blank!");
+            setInvalidTxt("The username can't be blank!");
+            setInvalid(true);
             return;
         }
 
         if (pwd.length === 0) { // User inputted something in the username field, but password is blank.
-            console.error("The password can't be blank!");
+            setInvalidTxt("The password can't be blank!");
+            setInvalid(true);
             return;
         }
 
@@ -27,15 +33,18 @@ function Login () {
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({user, pwd})
         })
-            .then(response => {
-                console.log("Status: " + response.status);
-                return response.text();
-            })
-            .then(data => {
-                console.log("Response Body: " + data);
+        .then(response => {
+            if (response.status === StatusCodes.UNAUTHORIZED) { // User has entered an invalid username or password
+                setInvalid(true);
+                setInvalidTxt("Invalid Username or Password!");
+                return;
+            } else if (response.status === StatusCodes.CREATED) { // Valid info entered, trigger redirect
+                setInvalid(false);
                 window.location.replace("/");
-            })
-            .catch(error => console.error(error));
+                return;
+            }
+        })
+        .catch(error => console.error(error));
     }
 
     return (
@@ -54,7 +63,8 @@ function Login () {
                         <input className='password-input' type='password' value={pwd} onChange={p => setPwd(p.target.value)}/>
                     </div>
 
-                    <label className='errors'> </label> {/* Typically empty, but will display text when attempting to confirm with invalid credentials. */}
+                    {/* Typically empty, but will display text when attempting to confirm with invalid credentials using the useState specified. */}
+                    <label className='errors'>{`${!invalid ? "" : invalidTxt}`}</label>
                     
                     <button className='confirm-btn' onClick={grantUserAccess}>Confirm</button> {/* Login once correct information is entered */}
                     <a className='forgot-password'>Forgot your password?</a> {/* Links to a password recovery page. */}
