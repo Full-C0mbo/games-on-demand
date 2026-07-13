@@ -1,5 +1,6 @@
 import React, { use, useState, useEffect } from 'react';
 import './stylesheets/Register.css'
+import { useNavigate } from 'react-router-dom';
 
 function Register () {
 
@@ -39,6 +40,8 @@ function Register () {
     const [pwdErr, setPwdErr] = useState(false);                // useState for determining if there is an error in the re-entering password field.
 
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;               // Used to test for valid emails
+
+    const nav = useNavigate();
 
     {/* ------------------------------------------------------------------ USE EFFECTS SETUP ------------------------------------------------------------------ 
         
@@ -173,6 +176,7 @@ function Register () {
     }, [password[1]])
 
     const registerNewUser = () => {
+
         // Run through the error checks for each of the email, username, and password fields and make sure they've been cleared
         if (emailErr[0] || emailErr[1] || userErr || pwdErr || !pwdReq[0] || !pwdReq[1] || !pwdReq[2] || !pwdReq[3] || !pwdReq[4]) {
             console.error("Error: One or more fields are improperly filled! Registration cannot be completed!");
@@ -212,6 +216,7 @@ function Register () {
         })
         .then(data => {
             console.log("Response Body: " + data)
+            nav("/");
         })
         .catch(error => {
             console.error(error);

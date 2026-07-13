@@ -1,6 +1,7 @@
 import { use, useState } from 'react';
 import './stylesheets/Login.css';
 import { StatusCodes } from 'http-status-codes';
+import { useNavigate } from 'react-router-dom';
 
 function Login () {
 
@@ -10,6 +11,8 @@ function Login () {
 
     const [invalid, setInvalid] = useState(false);
     const [invalidTxt, setInvalidTxt] = useState("Invalid Username or Password!"); // The text in the useState changes depending on what flagged the input as "invalid"
+
+    const nav = useNavigate();
 
     // TODO: Add code to display message on the webpage for errors.
     const grantUserAccess = () => {
@@ -40,8 +43,8 @@ function Login () {
                 return;
             } else if (response.status === StatusCodes.CREATED) { // Valid info entered, trigger redirect
                 setInvalid(false);
-                window.location.replace("/");
-                return;
+                nav("/");
+                return; 
             }
         })
         .catch(error => console.error(error));

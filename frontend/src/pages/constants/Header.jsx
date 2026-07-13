@@ -37,13 +37,13 @@ function Header() {
             </button>
             <header className='header-container'>
                 <div className='nav-bar'>
-                    <span> <a href='/'>Homepage</a> </span>
+                    <span> <Link to='/'>Homepage</Link> </span>
                     |
-                    <span> <a href='/catalog'>Browse the Catalog</a> </span>
+                    <span> <Link to='/catalog'>Browse the Catalog</Link> </span>
                     |
-                    <span> <a href='/auctions'>View Auctions</a> </span>
+                    <span> <Link to='/auctions'>View Auctions</Link> </span>
                     |
-                    <span> <a href='/help'>Help</a> </span>  
+                    <span> <Link to='/help'>Help</Link> </span>  
                     
                     <div className='dd'>
                         <button className='dd-btn'>
@@ -53,15 +53,15 @@ function Header() {
                             { userInfo ?
                                 <>
                                     <Link to={`/profile/${userInfo.username.toLowerCase()}`}>Profile</Link>
-                                    <a href='/'>Your Games</a>
-                                    <a href='/'>Friends</a>
-                                    <a href='/'>Settings</a>
-                                    <a href='/logout'>Logout</a>
+                                    <Link to='/'>Your Games</Link>
+                                    <Link to='/'>Friends</Link>
+                                    <Link to='/'>Settings</Link>
+                                    <Link to='/logout'>Logout</Link>
                                 </>
                             :
                                 <>
-                                    <a href='/login'>Login</a>
-                                    <a href='/register'>Signup</a>
+                                    <Link to='/login'>Login</Link>
+                                    <Link to='/register'>Signup</Link>
                                 </>
                             }
                         </div>
