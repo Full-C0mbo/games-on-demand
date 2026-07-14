@@ -65,7 +65,7 @@ function CatalogCard(
                 </>
                 }    
 
-                <a className='learn-more' href={url}>{`Learn More > > >`}</a>
+                <a className='learn-more' href={url} target="_blank" rel="noopener noreferrer">{`Learn More > > >`}</a>
             </div>
         </div>
         <p></p>
