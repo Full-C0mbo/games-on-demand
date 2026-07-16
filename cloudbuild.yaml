@@ -22,7 +22,7 @@ steps:
       - >-
         --set-secrets=DB_NAME=DB_NAME:latest,DB_USER=DB_USER:latest,DB_PWRD=DB_PWRD:latest,SEC_KEY=SEC_KEY:latest,PEP_KEY=PEP_KEY:latest,
         CLI_KEY=CLI_KEY:latest,CLI_SEC=CLI_SEC:latest,CLI_URL=CLI_URL:latest,SQL_INST=SQL_INST:latest
-      - '--add-cloudsql-instance=gamesondemand-502409:us-east1:db-gamesondemand'
+      - '--add-cloudsql-instances=gamesondemand-502409:us-east1:db-gamesondemand'
 
 images:
   - 'gcr.io/$PROJECT_ID/backend'  # The final image that should be produced by the commands above.
