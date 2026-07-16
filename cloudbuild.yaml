@@ -1,0 +1,25 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker' # Use Cloud Build to run docker commands
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/backend', '.'] # Build the dockerfile at root
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/backend'] # Push the built image
+
+  # Deploying the image to Cloud
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run' # Update the service
+      - 'deploy' # Deploy if service does not previously exist
+      - 'gamesondemand-backend' # Name of the service
+      - '--image=gcr.io/$PROJECT_ID/backend' # Image to use from previous step
+      - '--region=us-east1' # Cloud data center to use, closest to expected users
+      - '--platform=managed' # Cloud Run fully manages hosting the service
+      - '--allow-unauthenticated' # Allows service URL to be used by the frontend without a google account
+      - '--set-env-vars=SPRING_PROFILES_ACTIVE=prod' # Tells the program to work in production mode, needed for secrets
+      - >-
+        --set-secrets=DB_NAME=DB_NAME:latest,DB_USER=DB_USER:latest,DB_PWRD=DB_PWRD:latest,SEC_KEY=SEC_KEY:latest,PEP_KEY=PEP_KEY:latest,
+        CLI_KEY=CLI_KEY:latest,CLI_SEC=CLI_SEC:latest,CLI_URL=CLI_URL:latest,SQL_INST=SQL_INST:latest
+      - '--add-cloudsql-instance=gamesondemand-502409:us-east1:db-gamesondemand'
+
+images:
+  - 'gcr.io/$PROJECT_ID/backend'  # The final image that should be produced by the commands above.

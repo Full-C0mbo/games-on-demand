@@ -120,7 +120,7 @@ public class Registration {
     private void initDatabaseConnection() {
         try{
             if (c == null){
-                c = DBConnection.getConnection(props.getHost(), props.getPort(), props.getName(), props.getUsername(), props.getPassword());
+                c = DBConnection.getConnection(props.configDBURL(), props.getUsername(), props.getPassword());
             }
         } catch (SQLException e) {
             e.printStackTrace();

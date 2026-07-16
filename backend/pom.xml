@@ -78,6 +78,13 @@
             <version>0.13.0</version>
             <scope>runtime</scope>
         </dependency>
+
+        <!-- Dependency for Cloud SQL -->
+        <dependency>
+            <groupId>com.google.cloud.sql</groupId>
+            <artifactId>postgres-socket-factory</artifactId>
+            <version>1.15.1</version> <!-- check for latest version -->
+        </dependency>
     </dependencies>
 
     <build>

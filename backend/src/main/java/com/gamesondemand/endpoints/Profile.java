@@ -37,7 +37,7 @@ public class Profile {
         String id = "";
         HashMap<String, String> info = new HashMap<String, String>();
 
-        try (Connection c = DBConnection.getConnection(props.getHost(), props.getPort(), props.getName(), props.getUsername(), props.getPassword())) {
+        try (Connection c = DBConnection.getConnection(props.configDBURL(), props.getUsername(), props.getPassword())) {
             try (PreparedStatement p = c.prepareStatement(STATEMENT_A)) {
                 p.setString(1, body.user.toLowerCase());
 
