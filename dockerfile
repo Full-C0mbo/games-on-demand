@@ -10,7 +10,7 @@ COPY backend/pom.xml backend/pom.xml
 COPY .mvn .mvn
 COPY mvnw .
 
-# Run a command to mark this file as an executable 
+# Run a command to mark this file as an executable
 RUN chmod +x mvnw
 
 # Run a command to download all necessary dependencies
