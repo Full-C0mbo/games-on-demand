@@ -1,3 +1,6 @@
+options:
+  logging: CLOUD_LOGGING_ONLY
+
 steps:
   - name: 'gcr.io/cloud-builders/docker' # Use Cloud Build to run docker commands
     args: ['build', '-t', 'gcr.io/$PROJECT_ID/backend', '.'] # Build the dockerfile at root
