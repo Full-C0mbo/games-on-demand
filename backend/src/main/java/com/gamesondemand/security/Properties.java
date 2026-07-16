@@ -34,6 +34,15 @@ public class Properties {
         return (usingDotenv ? dotenv.get(key) : System.getenv(key));
     }
 
+    /**
+     * Returns the appopriate URL for the database depending on the mode the program is in
+     * @return Returns a standard postgreSQL for development databases, and a Cloud SQL for production databases
+     */
+    public String configDBURL() {
+        return (usingDotenv ? String.format("jdbc:postgresql://%s:%s/%s", getHost(), getPort(), getName()) : 
+        String.format("jdbc:postgresql:///%s?cloudSqlInstance=%s&socketFactory=com.google.cloud.sql.postgres.SocketFactory", getName(), getInstance()));
+    }
+
     // Define getters as direct access to the variables outside of this class are prohibited. Values come directly from environmental variables
 
     public String getHost() {
@@ -70,6 +79,10 @@ public class Properties {
 
     public String getKey() {
         return get("SEC_KEY");
+    }
+
+    public String getInstance() {
+        return get("SQL_INST");
     }
 
     String getPep() {

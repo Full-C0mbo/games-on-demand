@@ -106,7 +106,7 @@ public class Authentication {
     private ResponseEntity<String> userLoginAuthenticate(@RequestBody UserLoginRQ body, HttpServletResponse res) {
         AuthResult verification = null;
 
-        try (Connection c = DBConnection.getConnection(props.getHost(), props.getPort(), props.getName(), props.getUsername(), props.getPassword())) {
+        try (Connection c = DBConnection.getConnection(props.configDBURL(), props.getUsername(), props.getPassword())) {
             verification = verifyLoginCredentials(c, body.user, body.pwd);
         } catch (SQLException e) {
             e.printStackTrace();
