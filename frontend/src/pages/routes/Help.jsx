@@ -17,7 +17,10 @@ function Help() {
                 <div className={`${show1 ? "q1-on" : "q1-off"}`}>
                     <pre>
                         <h2>Answer</h2>
-                        <p>Games on Demand is a </p>
+                        <p>Games on Demand is a website designed for practice and as a showcase of my skills. This websites shows what I can
+                            do in roughly a month and a half of development single handedly. This isn't meant to be a real product or service
+                            in any way, and is merely a skill demonstration.
+                        </p>
                     </pre>
                 </div>
                 </span>
@@ -29,7 +32,7 @@ function Help() {
                 <div className={`${show2 ? "q2-on" : "q2-off"}`}>
                     <pre>
                         <h2>Answer</h2>
-                        <p>Right now, overall functionality is limited</p>
+                        <p>Right now, overall functionality is limited.</p>
                     </pre>
                 </div>
                 </span>

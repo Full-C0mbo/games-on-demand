@@ -9,6 +9,7 @@ function Profile () {
     const {username} = useParams();
     const [bio, setBio] = useState("");
     const [displayName, setDisplayName] = useState("");
+    import baseAPI from '../../../assets/components/ApiConfig';
 
     useEffect(() => {
         if (userInfo === false) { // Redirect the user to the login page if they try to access this page while logged out
@@ -21,7 +22,7 @@ function Profile () {
         if (userInfo) {
             console.log(`user: ${userInfo.username}`);
 
-            fetch(`/api/profileInfo`, {
+            fetch(`${baseAPI}/api/profileInfo`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({user: userInfo.username})

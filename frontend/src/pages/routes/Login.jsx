@@ -2,6 +2,7 @@ import { use, useState } from 'react';
 import './stylesheets/Login.css';
 import { StatusCodes } from 'http-status-codes';
 import { useNavigate } from 'react-router-dom';
+import baseAPI from '../../assets/components/ApiConfig';
 
 function Login () {
 
@@ -31,7 +32,7 @@ function Login () {
         }
 
         // Sends a request to authenticate the user based on the entered credentials after all above checks have passed
-        fetch(`/api/getAccess`, {
+        fetch(`${baseAPI}/api/getAccess`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({user, pwd})
@@ -45,6 +46,10 @@ function Login () {
                 setInvalid(false);
                 nav("/");
                 return; 
+            } else {                                            // Catches other errors
+                setInvalid(true);
+                setInvalidTxt("An error occurred with logging in! Please try again later.");
+                return;
             }
         })
         .catch(error => console.error(error));

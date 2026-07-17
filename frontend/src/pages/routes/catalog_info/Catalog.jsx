@@ -2,6 +2,7 @@ import { use, useEffect, useState } from 'react';
 import './stylesheets/Catalog.css'
 import CatalogCard from '../../../assets/components/CatalogCard';
 import searchIcon from '../../../assets/images/search_25dp.png';
+import baseAPI from '../../../assets/components/ApiConfig';
 
 function Catalog() {
 
@@ -25,7 +26,7 @@ function Catalog() {
     const [platforms, setPlatforms] = useState(() => [...pValue, ...nValue, ...sValue, ...xValue]);                 // The actual array of platform IDs
 
     useEffect(() => { // Initial useEffect to run on page load. Gets an unfiltered list of games using the API below. Runs only once.
-        fetch('api/igdb/getFields', {
+        fetch(`${baseAPI}/api/igdb/getFields`, {
             method: 'GET'
         })
         .then(response => response.json())
@@ -34,7 +35,7 @@ function Catalog() {
     }, [])
 
     const paramSearch = () => {
-        fetch('api/igdb/queryWithParams', {
+        fetch(`${baseAPI}/api/igdb/queryWithParams`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({
