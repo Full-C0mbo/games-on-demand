@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import baseAPI from './ApiConfig';
 
 const ContextUser = createContext(null);
 
@@ -6,7 +7,7 @@ export function ProvideUser({children}) {
     const [userInfo, setUserInfo] = useState(undefined);
     
     useEffect(() => {
-        fetch(`/api/whoami`, { // Get the user's credentials if they are logged in
+        fetch(`${baseAPI}/api/whoami`, { // Get the user's credentials if they are logged in
             method: 'POST',
             credentials: "include"
         })
