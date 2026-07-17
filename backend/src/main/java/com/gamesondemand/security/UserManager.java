@@ -75,7 +75,7 @@ public class UserManager {
 
     @PostMapping("/logout")
     private ResponseEntity<?> userLogout(HttpServletResponse res) {
-        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d; Partitioned", "", 0);
+        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d", "", 0);
         res.addHeader("Set-Cookie", header);
 
         return ResponseEntity.status(HttpStatus.OK).body("Logged out.");

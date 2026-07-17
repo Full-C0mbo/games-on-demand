@@ -119,7 +119,7 @@ public class Authentication {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Server Error");
         }
 
-        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d; Partitioned", verification.responseMsg, 86400);
+        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d", verification.responseMsg, 86400);
         res.addHeader("Set-Cookie", header);
         
         return ResponseEntity.status(HttpStatus.CREATED).body("Login Successful. Preparing to redirect..."); // 201. All clear. Send a valid token

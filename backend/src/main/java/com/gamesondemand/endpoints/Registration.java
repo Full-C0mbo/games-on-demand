@@ -285,7 +285,7 @@ public class Registration {
                             .signWith(SECRET_KEY)
                             .compact(); 
         
-        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d; Partitioned", rtkStr, 86400);
+        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d", rtkStr, 86400);
         res.addHeader("Set-Cookie", header);
 
         return ResponseEntity.status(HttpStatus.OK).body("Registration Complete.");
