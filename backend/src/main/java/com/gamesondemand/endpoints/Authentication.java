@@ -20,7 +20,6 @@ import com.gamesondemand.security.Properties;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import io.jsonwebtoken.io.Decoders;
 
@@ -120,12 +119,8 @@ public class Authentication {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Server Error");
         }
 
-        Cookie cookie = new Cookie("token", verification.responseMsg);
-        cookie.setHttpOnly(true);
-        cookie.setPath("/");
-        cookie.setMaxAge(86400);
-        cookie.setSecure(true);
-        res.addCookie(cookie);
+        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d;", verification.responseMsg, 86400);
+        res.addHeader("Set-Cookie", header);
         
         return ResponseEntity.status(HttpStatus.CREATED).body("Login Successful. Preparing to redirect..."); // 201. All clear. Send a valid token
 

@@ -53,11 +53,11 @@ public class UserManager {
         }
 
         // Everything below is run when a match cookie found, and the user's information will be decrypted
-        SecretKey sKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(props.getKey())); // Retrieve the secret key for decryption
+        final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(Decoders.BASE64.decode(props.getKey())); // Retrieve the secret key for decryption
         Claims claims;
         try {
             claims = Jwts.parser()
-                         .verifyWith(sKey)
+                         .verifyWith(SECRET_KEY)
                          .build()
                          .parseSignedClaims(token)
                          .getPayload();
@@ -75,12 +75,8 @@ public class UserManager {
 
     @PostMapping("/logout")
     private ResponseEntity<?> userLogout(HttpServletResponse res) {
-        Cookie cookie = new Cookie("token", "");
-        cookie.setHttpOnly(true);
-        cookie.setSecure(true);
-        cookie.setPath("/");
-        cookie.setMaxAge(0);
-        res.addCookie(cookie);
+        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d;", "", 0);
+        res.addHeader("Set-Cookie", header);
 
         return ResponseEntity.status(HttpStatus.OK).body("Logged out.");
     }

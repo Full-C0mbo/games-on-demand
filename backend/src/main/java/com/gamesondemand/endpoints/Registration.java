@@ -26,7 +26,6 @@ import com.gamesondemand.security.Properties;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
@@ -276,22 +275,18 @@ public class Registration {
         }
 
         // Build the response to send back to the user on the frontend
-        SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(props.getSecret()));  // Secret key encoding
+        final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(Decoders.BASE64.decode(props.getKey()));  // Secret key encoding
         String rtkStr = Jwts.builder()
                             .subject(userID)                                                    // User's unique identifier
                             .claim("username", body.user.toLowerCase())
                             .claim("role_type", "PLAYER")
                             .issuedAt(new Date())                                               // Sets issued date at the approximate time it is initialized
                             .expiration(new Date(System.currentTimeMillis() + 86400000L))       // Token expires after 24 hours
-                            .signWith(key)
+                            .signWith(SECRET_KEY)
                             .compact(); 
         
-        Cookie cookie = new Cookie("token", rtkStr);
-        cookie.setHttpOnly(true);
-        cookie.setPath("/");
-        cookie.setMaxAge(86400);
-        cookie.setSecure(true);
-        res.addCookie(cookie);
+        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d;", rtkStr, 86400);
+        res.addHeader("Set-Cookie", header);
 
         return ResponseEntity.status(HttpStatus.OK).body("Registration Complete.");
     }

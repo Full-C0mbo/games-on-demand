@@ -19,7 +19,8 @@ public class WebConfig {
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
                         .allowedOrigins(allowedOrigin)
-                        .allowedMethods("GET", "POST");
+                        .allowedMethods("GET", "POST")
+                        .allowCredentials(true);
             }
         };
     }
