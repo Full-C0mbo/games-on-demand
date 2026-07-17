@@ -2,7 +2,7 @@ import './stylesheets/Profile.css';
 import placeholderAvatar from '../../../assets/images/avatar_placeholder.png';
 import { getUser } from '../../../assets/components/UserConfig';
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import baseAPI from '../../../assets/components/ApiConfig';
 
 
@@ -12,9 +12,11 @@ function Profile () {
     const [bio, setBio] = useState("");
     const [displayName, setDisplayName] = useState("");
 
+    const nav = useNavigate();
+
     useEffect(() => {
         if (userInfo === false) { // Redirect the user to the login page if they try to access this page while logged out
-            window.location.replace("/login");
+            nav("/login");
         }   
     }, [userInfo]) // Tells the program to only run this on change to userInfo
 

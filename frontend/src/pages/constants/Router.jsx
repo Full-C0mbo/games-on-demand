@@ -1,6 +1,6 @@
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
-import { BrowserRouter, Routes, Route, Outlet, Navigate} from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Outlet, Navigate, useNavigate} from 'react-router-dom'
 import Home from '../routes/Home.jsx'
 import Login from '../routes/Login.jsx'
 import Register from '../routes/Register.jsx'
@@ -16,16 +16,18 @@ function ProfileRedirect() { // Settings for if the user attempts to reach their
     document.title = `Profile`;
 
     if (userInfo === undefined) { return (<div>Loading...</div>); } // Page is loading
-    if (userInfo === false) { window.location.replace("/login"); } // User isn't logged in
+    if (userInfo === false) { nav("/login"); } // User isn't logged in
     return <Navigate to={`/profile/:${userInfo.username}`}/>; // Navigate to the user's profile using the appropriate path
 }
 
 function NavLogout() { // Handles calling the api for logging the user out
+    const nav = useNavigate();
+
     fetch('/api/logout', {
         method: 'POST'
     })
     .then(response => response.json())
-    .then(window.location.replace("/"))
+    .then(nav("/"))
     .catch(error => console.log(error));
 
     return null; // The page isn't meant to display anything. Just a temporary place while the user is logged out
