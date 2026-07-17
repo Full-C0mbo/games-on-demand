@@ -5,8 +5,6 @@ import baseAPI from '../../assets/components/ApiConfig.jsx';
 
 function Home () {
 
-    console.log("Base API: " + baseAPI());
-
     return (
         <>
             <title>Welcome! | Games on Demand</title>
