@@ -23,7 +23,7 @@ function Profile () {
         if (userInfo) {
             console.log(`user: ${userInfo.username}`);
 
-            fetch(`${baseAPI}/api/profileInfo`, {
+            fetch(`${baseAPI()}/api/profileInfo`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({user: userInfo.username})

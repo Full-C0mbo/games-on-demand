@@ -7,7 +7,7 @@ export function ProvideUser({children}) {
     const [userInfo, setUserInfo] = useState(undefined);
     
     useEffect(() => {
-        fetch(`${baseAPI}/api/whoami`, { // Get the user's credentials if they are logged in
+        fetch(`${baseAPI()}/api/whoami`, { // Get the user's credentials if they are logged in
             method: 'POST',
             credentials: "include"
         })

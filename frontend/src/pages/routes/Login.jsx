@@ -32,7 +32,7 @@ function Login () {
         }
 
         // Sends a request to authenticate the user based on the entered credentials after all above checks have passed
-        fetch(`${baseAPI}/api/getAccess`, {
+        fetch(`${baseAPI()}/api/getAccess`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({user, pwd})

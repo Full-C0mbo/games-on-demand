@@ -1,8 +1,11 @@
 import './stylesheets/Home.css'
 import HomepageCard from '../../assets/components/HomepageCard.jsx';
 import { useEffect, useState } from 'react';
+import baseAPI from '../../assets/components/ApiConfig.jsx';
 
 function Home () {
+
+    console.log("Base API: " + baseAPI());
 
     return (
         <>
