@@ -26,7 +26,6 @@ import com.gamesondemand.security.Properties;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
 public class Registration {
@@ -210,7 +209,7 @@ public class Registration {
      * @return Returns an HTML code in response to whether there was a success or not.
      */
     @PostMapping("/getRegistration")
-    private ResponseEntity<String> registerNewUser(@RequestBody UserRegisterRQ body, HttpServletResponse res) {
+    private ResponseEntity<String> registerNewUser(@RequestBody UserRegisterRQ body) {
         String userID = IDGeneration(); // Get an ID for the user        
 
         // If for some reason, the connection to the database is lost, reinitialize it here
@@ -284,11 +283,8 @@ public class Registration {
                             .expiration(new Date(System.currentTimeMillis() + 86400000L))       // Token expires after 24 hours
                             .signWith(SECRET_KEY)
                             .compact(); 
-        
-        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d", rtkStr, 86400);
-        res.addHeader("Set-Cookie", header);
 
-        return ResponseEntity.status(HttpStatus.OK).body("Registration Complete.");
+        return ResponseEntity.status(HttpStatus.OK).body(rtkStr);
     }
     
 }

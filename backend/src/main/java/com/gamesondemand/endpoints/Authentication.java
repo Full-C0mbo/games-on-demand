@@ -20,7 +20,6 @@ import com.gamesondemand.security.Properties;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import jakarta.servlet.http.HttpServletResponse;
 import io.jsonwebtoken.io.Decoders;
 
 @RestController

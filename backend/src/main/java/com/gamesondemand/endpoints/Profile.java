@@ -43,7 +43,7 @@ public class Profile {
 
                 try (ResultSet r = p.executeQuery()) {
                     if (!r.next()) {
-                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No uer found.");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No user found.");
                     } else {
                         id = r.getString("id");
                         info.put("displayName", r.getString("display_name"));
