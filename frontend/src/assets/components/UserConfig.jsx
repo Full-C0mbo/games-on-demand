@@ -9,7 +9,7 @@ export function ProvideUser({children}) {
     useEffect(() => {
         fetch(`${baseAPI()}/api/whoami`, { // Get the user's credentials if they are logged in
             method: 'POST',
-            credentials: "include"
+            headers: {'Authorization': `Bearer ${sessionStorage.getItem("token")}`}
         })
         .then(response => {
             if (response.status === 204) {

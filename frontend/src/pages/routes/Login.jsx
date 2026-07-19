@@ -1,4 +1,4 @@
-import { use, useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import './stylesheets/Login.css';
 import { StatusCodes } from 'http-status-codes';
 import { useNavigate } from 'react-router-dom';
@@ -14,6 +14,12 @@ function Login () {
     const [invalidTxt, setInvalidTxt] = useState("Invalid Username or Password!"); // The text in the useState changes depending on what flagged the input as "invalid"
 
     const nav = useNavigate();
+
+    useEffect(() => { // Redirect from the login page if the user is already logged in
+        if (sessionStorage.getItem("token") === true) {
+            nav("/profile");
+        }
+    }, [])
 
     // TODO: Add code to display message on the webpage for errors.
     const grantUserAccess = () => {
@@ -42,15 +48,20 @@ function Login () {
                 setInvalid(true);
                 setInvalidTxt("Invalid Username or Password!");
                 return;
-            } else if (response.status === StatusCodes.CREATED) { // Valid info entered, trigger redirect
+            } else if (response.status === StatusCodes.CREATED) { // Valid info entered
                 setInvalid(false);
-                nav("/");
-                return; 
+                setInvalidTxt("");
+                return response.json(); 
             } else {                                            // Catches other errors
                 setInvalid(true);
                 setInvalidTxt("An error occurred with logging in! Please try again later.");
                 return;
             }
+        })
+        .then(data => {
+            sessionStorage.setItem("token", data.body);         // Store the session token
+            nav("/");                                           // Trigger redirect
+            return;
         })
         .catch(error => console.error(error));
     }
