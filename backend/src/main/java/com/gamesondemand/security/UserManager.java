@@ -14,9 +14,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
 public class UserManager {
@@ -34,51 +32,38 @@ public class UserManager {
      */
     @PostMapping("/whoami")
     private ResponseEntity<?> confirmUser(HttpServletRequest req ) {
-        Cookie[] cookies = req.getCookies(); // Retrieves a list of all cookies from the webpage
+        String header = req.getHeader("Authorization");
         String token = null;
 
-        if (cookies == null) { // Exit if there are no cookies present whatsoever
-            return ResponseEntity.status(HttpStatus.NO_CONTENT).body("No Cookies.");
-        }
+        if (header != null && header.startsWith("Bearer ")) {
+            token = header.substring(7); // Characters 0-6 = "Bearer ", token starts on the 7th character 
 
-        for (Cookie c : cookies) { // Search through the list of cookies and attempt to find the specified user token
-            if (c.getName().equals("token")) {
-                token = c.getValue(); // Set the token variable if the requested data is found
-                break; // Prematurely exit the loop before searching any remaining cookies
+            if (token == null) { // If token is still null, send a response to signal the user needs to log in
+                return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Currently logged out");
+            } else {
+                // Everything in this block is run when a user session is found, and the user's information will be decrypted
+                final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(Decoders.BASE64.decode(props.getKey())); // Retrieve the secret key for decryption
+                Claims claims;
+                try {
+                    claims = Jwts.parser()
+                                .verifyWith(SECRET_KEY)
+                                .build()
+                                .parseSignedClaims(token)
+                                .getPayload();
+                } catch (Exception e) {
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or expired token.");
+                }
+                
+                Map<String, String> user = new HashMap<>(); // Create a hash map to store important user information
+                user.put("id", claims.getSubject());
+                user.put("username", claims.get("username", String.class));
+                user.put("role", claims.get("userRole", String.class));
+
+                return ResponseEntity.status(HttpStatus.OK).body(user);
             }
+        } else {
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Not Logged In.");
         }
-
-        if (token == null) { // If no matching data was found and token is still null, send a response to signal the user needs to log in
-            return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Currently logged out");
-        }
-
-        // Everything below is run when a match cookie found, and the user's information will be decrypted
-        final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(Decoders.BASE64.decode(props.getKey())); // Retrieve the secret key for decryption
-        Claims claims;
-        try {
-            claims = Jwts.parser()
-                         .verifyWith(SECRET_KEY)
-                         .build()
-                         .parseSignedClaims(token)
-                         .getPayload();
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or expired token.");
-        }
-        
-        Map<String, String> user = new HashMap<>();
-        user.put("id", claims.getSubject());
-        user.put("username", claims.get("username", String.class));
-        user.put("role", claims.get("userRole", String.class));
-
-        return ResponseEntity.status(HttpStatus.OK).body(user);
-    }
-
-    @PostMapping("/logout")
-    private ResponseEntity<?> userLogout(HttpServletResponse res) {
-        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d", "", 0);
-        res.addHeader("Set-Cookie", header);
-
-        return ResponseEntity.status(HttpStatus.OK).body("Logged out.");
     }
     
 }

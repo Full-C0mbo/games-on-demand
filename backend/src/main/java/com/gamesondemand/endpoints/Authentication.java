@@ -102,7 +102,7 @@ public class Authentication {
     }
 
     @PostMapping("/getAccess")
-    private ResponseEntity<String> userLoginAuthenticate(@RequestBody UserLoginRQ body, HttpServletResponse res) {
+    private ResponseEntity<String> userLoginAuthenticate(@RequestBody UserLoginRQ body) {
         AuthResult verification = null;
 
         try (Connection c = DBConnection.getConnection(props.configDBURL(), props.getUsername(), props.getPassword())) {
@@ -118,11 +118,8 @@ public class Authentication {
         if (verification.authStatus == null) {                          // 500. An error occurred that prevented verification from ever being assigned any value
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Server Error");
         }
-
-        String header = String.format("token=%s; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=%d", verification.responseMsg, 86400);
-        res.addHeader("Set-Cookie", header);
         
-        return ResponseEntity.status(HttpStatus.CREATED).body("Login Successful. Preparing to redirect..."); // 201. All clear. Send a valid token
+        return ResponseEntity.status(HttpStatus.CREATED).body(verification.responseMsg); // 201. All clear. Send a valid token
 
     }
 
