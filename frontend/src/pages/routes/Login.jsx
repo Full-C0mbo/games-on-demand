@@ -51,7 +51,7 @@ function Login () {
             } else if (response.status === StatusCodes.CREATED) { // Valid info entered
                 setInvalid(false);
                 setInvalidTxt("");
-                return response.json(); 
+                return response.text(); 
             } else {                                            // Catches other errors
                 setInvalid(true);
                 setInvalidTxt("An error occurred with logging in! Please try again later.");
@@ -59,7 +59,7 @@ function Login () {
             }
         })
         .then(data => {
-            sessionStorage.setItem("token", data.body);         // Store the session token
+            sessionStorage.setItem("token", data);              // Store the session token
             nav("/");                                           // Trigger redirect
             return;
         })

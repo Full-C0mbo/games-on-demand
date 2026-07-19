@@ -216,7 +216,7 @@ function Register () {
             return response.text();
         })
         .then(data => {
-            console.log("Response Body: " + data)
+            sessionStorage.setItem("token", data);
             nav("/");
         })
         .catch(error => {

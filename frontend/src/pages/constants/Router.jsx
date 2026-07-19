@@ -23,12 +23,8 @@ function ProfileRedirect() { // Settings for if the user attempts to reach their
 function NavLogout() { // Handles calling the api for logging the user out
     const nav = useNavigate();
 
-    fetch('/api/logout', {
-        method: 'POST'
-    })
-    .then(response => response.json())
-    .then(nav("/"))
-    .catch(error => console.log(error));
+    sessionStorage.removeItem("token");
+    nav("/login");
 
     return null; // The page isn't meant to display anything. Just a temporary place while the user is logged out
 }
