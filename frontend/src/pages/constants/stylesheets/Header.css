@@ -81,6 +81,16 @@
     display: block;
 }
 
+.logout-style {
+  background: none;
+  border: none;
+  padding: 0;
+  color: blue;
+  cursor: pointer;
+  font: inherit;
+  align-items: center;
+}
+
 /*------------------------- Back to the top of the page button -------------------------*/
 .page-top {
     display: none;

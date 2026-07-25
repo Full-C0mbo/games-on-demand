@@ -10,23 +10,16 @@ import Catalog from '../routes/catalog_info/Catalog.jsx'
 import NotFound from '../routes/NotFound.jsx'
 import Auctions from '../routes/catalog_info/Auctions.jsx'
 import Help from '../routes/Help.jsx'
+import { Authtentication, getAuth } from '../../assets/components/AuthConfig.jsx'
 
 function ProfileRedirect() { // Settings for if the user attempts to reach their profile via /profile and not /profile/{username}
     const userInfo = getUser();
+    const nav = useNavigate();
     document.title = `Profile`;
 
     if (userInfo === undefined) { return (<div>Loading...</div>); } // Page is loading
-    if (userInfo === false) { nav("/login"); } // User isn't logged in
+    if (userInfo === false) { nav("/login"); return (<div>Redirecting...</div>); } // User isn't logged in
     return <Navigate to={`/profile/:${userInfo.username}`}/>; // Navigate to the user's profile using the appropriate path
-}
-
-function NavLogout() { // Handles calling the api for logging the user out
-    const nav = useNavigate();
-
-    sessionStorage.removeItem("token");
-    nav("/login");
-
-    return null; // The page isn't meant to display anything. Just a temporary place while the user is logged out
 }
 
 function Router() { 
@@ -35,9 +28,9 @@ function Router() {
     const PageLayout = () => {
         return (
             <>
-                <Header/>
-                <Outlet/>
-                <Footer/>
+                    <Header/>
+                    <Outlet/>
+                    <Footer/>
             </>
         )
     }
@@ -45,23 +38,22 @@ function Router() {
     // Use the BrowserRouter to sort through routes based on their paths. Return the route with the matching path.
     return (
         <BrowserRouter basename='/gamesondemand/'>
-            <Routes>
-                <Route element={<PageLayout/>}> {/* Targets the const function PageLayout. */}
+                <Routes>
+                    <Route element={<PageLayout/>}> {/* Targets the const function PageLayout. */}
 
-                    {/* Paths that can be accessed from the landing page. Placed in the Outlet portion of PageLayout and used when the corresponding path is accessed*/}
-                    <Route path='/' element={<Home/>}/> {/* Base webpage */}
-                    <Route path='/login' element={<Login/>}/>
-                    <Route path='/logout' element={<NavLogout/>}/>
-                    <Route path='/register' element={<Register/>}/>
-                    <Route path='/profile/:username' element={<Profile/>}/>
-                    <Route path='/catalog' element={<Catalog/>}/>
-                    <Route path='/auctions' element={<Auctions/>}/>
-                    <Route path='/help' element={<Help/>}/>
+                        {/* Paths that can be accessed from the landing page. Placed in the Outlet portion of PageLayout and used when the corresponding path is accessed*/}
+                        <Route path='/' element={<Home/>}/> {/* Base webpage */}
+                        <Route path='/login' element={<Login/>}/>
+                        <Route path='/register' element={<Register/>}/>
+                        <Route path='/profile/:username' element={<Profile/>}/>
+                        <Route path='/catalog' element={<Catalog/>}/>
+                        <Route path='/auctions' element={<Auctions/>}/>
+                        <Route path='/help' element={<Help/>}/>
 
-                    <Route path='/profile' element={<ProfileRedirect/>}/> {/* Catches the user typing just 'profile' and redirects them as necessary */}
-                    <Route path='*' element={<NotFound/>}/> {/* Catches all invalid paths */}
-                </Route>
-            </Routes>
+                        <Route path='/profile' element={<ProfileRedirect/>}/> {/* Catches the user typing just 'profile' and redirects them as necessary */}
+                        <Route path='*' element={<NotFound/>}/> {/* Catches all invalid paths */}
+                    </Route>
+                </Routes>
         </BrowserRouter>
     )
 

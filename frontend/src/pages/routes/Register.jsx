@@ -2,6 +2,7 @@ import React, { use, useState, useEffect } from 'react';
 import './stylesheets/Register.css'
 import { useNavigate } from 'react-router-dom';
 import baseAPI from '../../assets/components/ApiConfig';
+import { getAuth } from '../../assets/components/AuthConfig';
 
 function Register () {
 
@@ -43,11 +44,18 @@ function Register () {
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;               // Used to test for valid emails
 
     const nav = useNavigate();
+    const {token, login} = getAuth();
 
     {/* ------------------------------------------------------------------ USE EFFECTS SETUP ------------------------------------------------------------------ 
         
                                     Setting up useEffect's that will be used in correspondence to an update made to a useState.
     */}
+
+    useEffect(() => {                                           // Navigates away from this page if a session token is present
+        if (token) {
+            nav("/profile");
+        }
+    }, [token, nav]);
 
     // Email Checker useEffect - On first email field state change, check through each condition and determine if there is a problem with the user's email or not.
     useEffect(() => {
@@ -216,7 +224,7 @@ function Register () {
             return response.text();
         })
         .then(data => {
-            sessionStorage.setItem("token", data);
+            login(data);
             nav("/");
         })
         .catch(error => {
@@ -262,6 +270,14 @@ function Register () {
     }
 
     {/* ---------------------------------------------------------------------------------------------------------------------------------------------------------------- */}
+
+    if (token) {
+        return(
+            <>
+                <h1>Loading...</h1>
+            </>
+        )
+    }
 
     return (
         <>

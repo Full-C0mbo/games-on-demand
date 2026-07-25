@@ -3,10 +3,12 @@ import placeholderAvatar from '../../assets/images/avatar_placeholder.png'
 import { getUser } from '../../assets/components/UserConfig';
 import { Link, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
+import { getAuth } from '../../assets/components/AuthConfig';
 
 function Header() {
     const userInfo = getUser();
     const {username} = useParams();
+    const {logout} = getAuth();
 
     const goToTopOfPage = () => {
         document.body.scrollTop = 0; // Safari
@@ -56,7 +58,7 @@ function Header() {
                                     <Link to='/'>Your Games</Link>
                                     <Link to='/'>Friends</Link>
                                     <Link to='/'>Settings</Link>
-                                    <Link to='/logout'>Logout</Link>
+                                    <button className='logout-style' onClick={logout}>Logout</button>
                                 </>
                             :
                                 <>
