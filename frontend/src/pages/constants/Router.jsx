@@ -46,7 +46,7 @@ function Router() {
 
     // Use the BrowserRouter to sort through routes based on their paths. Return the route with the matching path.
     return (
-        <BrowserRouter basename='/gamesondemand/'>
+        <BrowserRouter basename='/games-on-demand/'>
             <Routes>
                 <Route element={<PageLayout/>}> {/* Targets the const function PageLayout. */}
 
