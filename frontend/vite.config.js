@@ -7,7 +7,7 @@ export default defineConfig(({mode}) => {
 
   return {
     plugins: [react()],
-    base: 'gamesondemand',
+    base: 'games-on-demand',
     server: { // Define the specific server to target
       proxy: {
         '/api': {
