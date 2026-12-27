@@ -78,8 +78,8 @@ public class Registration {
             }
 
             try {
-                inUse = searchQuery(str.toString(), ID_QUERY);
-            } catch (SQLException e) {
+                inUse = searchQuery(str.toString(), ID_QUERY); // Check that the generated ID is not already present within the database
+            } catch (SQLException e) { // An error occurred regarding the database, forcing an emergency exit at this point.
                 e.printStackTrace();
                 return null;
             }
@@ -210,7 +210,10 @@ public class Registration {
      */
     @PostMapping("/getRegistration")
     private ResponseEntity<String> registerNewUser(@RequestBody UserRegisterRQ body) {
-        String userID = IDGeneration(); // Get an ID for the user        
+        String userID = IDGeneration(); // Get an ID for the user
+        if (userID == null) { // If the above function fails to generate a valid User ID, do not continue with the rest of the registration process
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("ERROR: Database Connectivity failed.");
+        }
 
         // If for some reason, the connection to the database is lost, reinitialize it here
         if (c == null) {

@@ -6,13 +6,13 @@ import org.springframework.stereotype.Component;
 import io.github.cdimascio.dotenv.Dotenv;
 
 /*
- * Configuration class designed to fetch the necessary environmental variables for dealing with Twitch's API, which in turn
+ * Configuration class designed to fetch the necessary environmental variables for dealing with Database communication and Twitch's API, which in turn
  * will allow this project to use the public API from IGDB to handle displaying the necessary games on the frontend.
  */
 @Component
 public class Properties {
     
-    private final Dotenv dotenv;        // Create the variable for loading the .env file
+    private final Dotenv dotenv;        // Create the variable for loading the .env file (local, development use only)
     private final boolean usingDotenv;  // Determines where the environmental variables come from
 
     public Properties(Environment env) {
@@ -22,7 +22,7 @@ public class Properties {
         if (usingDotenv) {              // On the dev branch, and using local environmental variables
             this.dotenv = Dotenv.configure()
                                 .directory("../")
-                                .ignoreIfMissing()
+                                .ignoreIfMissing() // Catches if the .env file is not present locally
                                 .load();
         } else {                        // On the production branch, and not using local environmental variables
             this.dotenv = null;
@@ -45,22 +45,37 @@ public class Properties {
 
     // Define getters as direct access to the variables outside of this class are prohibited. Values come directly from environmental variables
 
+    /**
+     * @return The database's host
+     */
     public String getHost() {
         return get("DB_HOST");
     }
 
+    /**
+     * @return The database's designated port number
+     */
      public String getPort() {
         return get("DB_PORT");
     }
 
+    /**
+     * @return The database's given name
+     */
      public String getName() {
         return get("DB_NAME");
     }
 
+    /**
+     * @return Part of the database owner's credentials
+     */
      public String getPassword() {
         return get("DB_PWRD");
     }
 
+    /**
+     * @return Part of the database owner's credentials
+     */
      public String getUsername() {
         return get("DB_USER");
     }
@@ -81,6 +96,9 @@ public class Properties {
         return get("SEC_KEY");
     }
 
+    /**
+     * @return An identifier for the SQL instance
+     */
     public String getInstance() {
         return get("SQL_INST");
     }
